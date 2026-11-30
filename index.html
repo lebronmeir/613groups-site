@@ -245,6 +245,7 @@ footer .logo{color:#f6efe1;margin:0}
         <a class="btn alt" id="mt" href="#" data-t="mt">Other email app</a>
       </div>
       <p class="orform"><span data-t="orq">Prefer a form?</span> <a id="gf" href="https://forms.gle/YDg3uH2tZBg6RA6N9" data-t="gf">Sign up with our Google Form</a></p>
+      <p class="orform partnerline"><span data-t="pl_q">Also: the Curate Spot chat</span> · <a id="pl-join" data-partner="gm" href="#" data-t="pl_join">Join by email</a> · <a href="https://chat.google.com/room/AAQA_iwlxpM" data-t="pl_open">Open chat</a></p>
       <p class="warn" id="warn" data-t="warn">Pick at least one chat first.</p>
       <p class="note" data-t="note">Can't open the buttons? Just send an email to the address above with that subject.</p>
     </form>
@@ -400,7 +401,7 @@ yi:{
  u_note:'מיר נוצן אייער אימעיל נאר פאר <bdi>613 Groups</bdi> נייעס. ענטפערט "stop" ווען איר ווילט, און מיר נעמען אייך ארויס.',
  sh_t:'שיקט עס פאר פריינט',sh_sub:'קענט איר עמיצן וועמען די גרופעס וועלן געפעלן? שיקט זיי דעם לינק.',sh_copy:'קאפירט דעם לינק',sh_mail:'שיקן דורך אימעיל',sh_more:'מער…',
  qr_t:'סקענט צו עפענען',qr_s:'האלט א פאון קאמערע אהער, אדער דרוקט עס אויס פאר׳ן שול אדער געשעפט.',f_join:'דזשוינט א גרופע',
- nm_ys:'Yid status',nm_tp:'צום פינטל',nm_sh:'שטריימל',smp_t:'אזוי זעען אויס די גרופעס'
+ nm_ys:'Yid status',nm_tp:'צום פינטל',nm_sh:'שטריימל',smp_t:'אזוי זעען אויס די גרופעס',pl_q:'אויך: די Curate Spot גרופע',pl_join:'דזשוינט דורך אימעיל',pl_open:'עפנט די גרופע'
 },
 he:{
  n_chats:'הקבוצות',n_prev:'איך זה נראה',n_how:'איך מצטרפים',n_help:'עזרה',n_about:'אודות',n_join:'הצטרפו עכשיו',
@@ -438,7 +439,7 @@ he:{
  u_note:'נשתמש במייל שלכם רק לעדכוני <bdi>613 Groups</bdi>. השיבו "stop" בכל עת כדי להסיר את עצמכם.',
  sh_t:'שתפו עם חברים',sh_sub:'מכירים מישהו שייהנה מהקבוצות? שלחו לו את הקישור.',sh_copy:'העתקת קישור',sh_mail:'שיתוף במייל',sh_more:'עוד…',
  qr_t:'סרקו לפתיחה',qr_s:'כוונו מצלמת טלפון לכאן, או הדפיסו לבית הכנסת או לחנות.',f_join:'הצטרפו לקבוצה',
- nm_ys:'Yid status',nm_tp:'צום פינטל',nm_sh:'שטריימל',smp_t:'ככה נראות הקבוצות'
+ nm_ys:'Yid status',nm_tp:'צום פינטל',nm_sh:'שטריימל',smp_t:'ככה נראות הקבוצות',pl_q:'וגם: הקבוצה של Curate Spot',pl_join:'הצטרפות במייל',pl_open:'פתיחת הקבוצה'
 }};
 /* words used by the scripts below */
 const W={
@@ -498,6 +499,7 @@ const render=()=>{
   $('gm').href=none?'#join':`https://mail.google.com/mail/?view=cm&fs=1&to=${ADDR}&su=${s}&body=${b}`;
   $('mt').href=none?'#join':`mailto:${ADDR}?subject=${s}&body=${b}`;
   $('warn').style.display=none?'block':'none';
+  $('pl-join').href=`https://mail.google.com/mail/?view=cm&fs=1&to=${PARTNER.addr}&su=${encodeURIComponent(PARTNER.subj)}`;
   for(const i of document.querySelectorAll('#picks input'))i.checked=sel.has(i.dataset.id);
 };
 $('picks').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;e.target.checked?sel.add(id):sel.delete(id);render();});
