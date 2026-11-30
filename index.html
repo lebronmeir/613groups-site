@@ -217,6 +217,9 @@ footer .logo{color:#f6efe1;margin:0}
 .dlg-top{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#fff;font-size:14px;margin-bottom:8px}
 .dlgx{border:2px solid #fff;background:#17130d;color:#fff;border-radius:50%;width:40px;height:40px;font-size:16px;cursor:pointer;flex:none}
 #dlg .gc{box-shadow:none}#dlg .gc-body{max-height:62vh}
+
+.stick{display:none}
+@media(max-width:760px){.stick{display:flex;position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:20;min-height:52px;font-size:17px;border:2px solid #17130d;box-shadow:4px 4px 0 #17130d;transform:translateY(140%);transition:transform .25s ease}.stick.on{transform:none}footer{padding-bottom:90px}}
 </style>
 </head>
 <body>
@@ -352,6 +355,7 @@ footer .logo{color:#f6efe1;margin:0}
   <p style="margin:0"><span data-t="ab_q2">Questions? Email</span> <a href="mailto:admin@613groups.com" dir="ltr">admin@613groups.com</a></p>
   <a class="btn" style="background:var(--gold);color:#17130d;border-color:var(--gold)" href="#join" data-t="f_join">Join a chat</a>
 </div></footer>
+<a class="btn blue stick" id="stick" href="#join" data-t="n_join" aria-hidden="true" tabindex="-1">Join now</a>
 <dialog id="dlg" aria-label="Sample Google Chat">
 <div class="dlg-top"><span data-t="pv_note">Sample messages for illustration.</span><button type="button" id="dlgx" class="dlgx" aria-label="Close">&#10005;</button></div>
 <div class="gc" aria-label="Sample Google Chat screen">
@@ -605,8 +609,14 @@ track('view');
 $('gf').addEventListener('click',()=>track('join_email',{chats:'form'}));
 if(ME){const n=document.createElement('div');n.textContent=w('notme');n.style.cssText='position:fixed;left:12px;bottom:12px;background:#17130d;color:#fff;font:13px Rubik,sans-serif;padding:6px 10px;border-radius:8px;opacity:.85;z-index:9';document.body.appendChild(n);setTimeout(()=>n.remove(),4000);}
 if(location.hash){try{const t=document.querySelector(location.hash);if(t)requestAnimationFrame(()=>t.scrollIntoView());}catch(_){}}
+
+/* sticky join button: shows on phones once the join box is off screen */
+(function(){const b=$('stick'),j=$('join');if(!b||!j||!('IntersectionObserver' in window))return;let seen=true;
+new IntersectionObserver(es=>{seen=es[0].isIntersecting||es[0].boundingClientRect.top>0;const on=!seen;b.classList.toggle('on',on);b.setAttribute('aria-hidden',on?'false':'true');b.tabIndex=on?0:-1;}).observe(j);
+b.addEventListener('click',e=>{e.preventDefault();track('sticky_join');j.scrollIntoView({behavior:'smooth',block:'center'});});})();
 /* the phone picture */
-const bubble=(y,w,h,fill,inner,cls)=>`<g class="${cls||''}"><rect x="118" y="${y}" width="${w}" height="${h}" rx="14" fill="${fill}"/>${inner}</g>`;
+const bubble=(y,w,h,fill,inner,cls,nm,t)=>`<g class="${cls||''}">${nm?`<text x="120" y="${y-5}" font-family="Rubik" font-weight="600" font-size="10.5" fill="#17130d">${nm}<tspan fill="#8a8170" font-weight="400"> ${t}</tspan></text>`:''}<rect x="118" y="${y}" width="${w}" height="${h}" rx="14" fill="${fill}"/>${inner}</g>`;
+const react=(x,y,e,n)=>`<g><rect x="${x}" y="${y}" width="40" height="20" rx="10" fill="#fff" stroke="#e3dccd"/><text x="${x+9}" y="${y+14}" font-size="11">${e}</text><text x="${x+25}" y="${y+14}" font-family="Rubik" font-size="10.5" fill="#17130d">${n}</text></g>`;
 const vid=(y,c)=>`<rect x="128" y="${y+10}" width="150" height="84" rx="9" fill="${c}"/><circle cx="203" cy="${y+52}" r="16" fill="#fff" opacity=".92"/><path d="M197 ${y+43} L212 ${y+52} L197 ${y+61}Z" fill="${c}"/><rect x="128" y="${y+102}" width="110" height="8" rx="4" fill="#cfc6b4"/>`;
 const av=(y,c)=>`<circle cx="96" cy="${y+18}" r="13" fill="${c}"/><rect x="89" y="${y+14}" width="14" height="8" rx="4" fill="#fff" opacity=".85"/>`;
 $('art').innerHTML=`
@@ -616,13 +626,14 @@ $('art').innerHTML=`
 <rect x="78" y="34" width="266" height="76" rx="34" fill="#2546d8"/>
 <rect x="78" y="80" width="266" height="30" fill="#2546d8"/>
 <rect x="176" y="44" width="70" height="10" rx="5" fill="#17130d"/>
-<circle cx="110" cy="84" r="15" fill="#ffc93c"/><text x="110" y="89" text-anchor="middle" font-family="Rubik" font-weight="800" font-size="12" fill="#17130d">613</text>
+<circle cx="110" cy="86" r="17" fill="#ffc93c"/><g transform="translate(96 73) scale(.47)"><path d="M8 4h22a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H16l-7 5v-5H8a6 6 0 0 1-6-6V10a6 6 0 0 1 6-6z" fill="#2546d8"/><path d="M28 14h22a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6h-1v5l-7-5H28a6 6 0 0 1-6-6V20a6 6 0 0 1 6-6z" fill="#d9480f" stroke="#ffc93c" stroke-width="2"/><path d="M14 26h22a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H22l-7 5v-5h-1a6 6 0 0 1-6-6V32a6 6 0 0 1 6-6z" fill="#17130d" stroke="#ffc93c" stroke-width="2"/><circle cx="19" cy="37" r="2" fill="#ffc93c"/><circle cx="25" cy="37" r="2" fill="#ffc93c"/><circle cx="31" cy="37" r="2" fill="#ffc93c"/></g>
 <text x="134" y="82" font-family="Rubik" font-weight="700" font-size="16" fill="#fff">Yid status</text>
 <text x="134" y="99" font-family="Rubik" font-size="11.5" fill="#dfe5ff">New statuses posted automatically</text>
-${av(124,'#d9480f')}${bubble(124,170,120,'#fff',vid(124,'#d9480f'))}
-${av(258,'#2546d8')}${bubble(258,190,46,'#fff','<rect x="130" y="272" width="150" height="8" rx="4" fill="#cfc6b4"/><rect x="130" y="286" width="100" height="8" rx="4" fill="#e3dccd"/>')}
-${av(318,'#17130d')}${bubble(318,170,120,'#fff',vid(318,'#2546d8'),'pop')}
-<rect x="94" y="452" width="234" height="20" rx="10" fill="#ece5d6"/>
+${av(132,'#d9480f')}${bubble(132,170,120,'#fff',vid(132,'#d9480f'),'','Status bot','9:41')}${react(122,256,'❤️','24')}${react(166,256,'👍','11')}
+${av(296,'#2546d8')}${bubble(296,180,40,'#fff','<rect x="130" y="309" width="150" height="7" rx="3.5" fill="#cfc6b4"/><rect x="130" y="321" width="96" height="7" rx="3.5" fill="#e3dccd"/>','','Moshe','9:43')}
+${av(352,'#17130d')}${bubble(352,170,80,'#fff','<rect x="128" y="362" width="150" height="52" rx="9" fill="#2546d8"/><circle cx="203" cy="388" r="13" fill="#fff" opacity=".92"/><path d="M198 381 L210 388 L198 395Z" fill="#2546d8"/><rect x="128" y="420" width="90" height="6" rx="3" fill="#cfc6b4"/>','pop','Status bot','9:45')}
+<rect x="90" y="446" width="208" height="28" rx="14" fill="#fff" stroke="#e3dccd"/><text x="104" y="464" font-family="Rubik" font-size="11.5" fill="#a39a88">Message</text>
+<circle cx="318" cy="460" r="15" fill="#2546d8"/><path d="M311 453 L327 460 L311 467 L313 460Z" fill="#fff"/>
 <g class="env"><g transform="translate(312 140)">
 <rect x="-34" y="-24" width="68" height="48" rx="6" fill="#fff" stroke="#17130d" stroke-width="3"/>
 <path d="M-34 -20 L0 6 L34 -20" fill="none" stroke="#17130d" stroke-width="3" stroke-linejoin="round"/>
