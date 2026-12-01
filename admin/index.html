@@ -1,1 +1,186 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=https://script.google.com/a/macros/613groups.com/s/AKfycbwZmqHgoV8PlTfmX3j5isBZDsmnq5LpSD2ji9jdw0HQWdlx-kKbgK79EczXMm3You98/exec"><title>613 Groups admin</title></head><body><a href="https://script.google.com/a/macros/613groups.com/s/AKfycbwZmqHgoV8PlTfmX3j5isBZDsmnq5LpSD2ji9jdw0HQWdlx-kKbgK79EczXMm3You98/exec">Open the admin console</a>a></body></html></body></title></head></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>613 Groups admin</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17130d;--soft:#6b6253;--gold:#ffc93c;--blue:#2546d8;--orange:#d9480f;--green:#1f9d5c;--card:#fff;--line:#e7dfcf;--wash:#fbf7ee}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.45 Rubik,system-ui,sans-serif;color:var(--ink);background:var(--wash)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{background:var(--gold);border-bottom:3px solid var(--ink);position:sticky;top:0;z-index:5}
+nav .wrap{display:flex;align-items:center;gap:14px;min-height:64px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:21px;color:var(--ink);text-decoration:none}
+.logo svg{width:40px;height:37px}
+.logo small{font-weight:500;font-size:15px;opacity:.75}
+.sp{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;border-radius:10px;font:600 14px Rubik,sans-serif;text-decoration:none;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.btn.dark{background:var(--ink);color:#fff}
+h1{font-size:30px;margin:26px 0 4px;letter-spacing:-.01em}
+.sub{color:var(--soft);margin:0 0 18px}
+.live{display:flex;align-items:center;gap:16px;background:var(--ink);color:#fff;border-radius:18px;padding:18px 22px;margin-bottom:16px}
+.live .t{flex:1}.live .t b{display:block;font-size:18px}.live .t span{opacity:.7;font-size:13px}
+.live .n{font-size:52px;font-weight:800;line-height:1;color:var(--gold);min-width:1ch;text-align:right;transition:transform .2s}
+.live .n.bump{transform:scale(1.15)}
+.dot{width:16px;height:16px;border-radius:50%;background:#2fbf71;flex:none;animation:p 1.6s infinite}
+.dot.off{background:#c0392b;animation:none}
+@keyframes p{0%{box-shadow:0 0 0 0 rgba(47,191,113,.6)}70%{box-shadow:0 0 0 12px rgba(47,191,113,0)}100%{box-shadow:0 0 0 0 rgba(47,191,113,0)}}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.k{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px}
+.k.hl{background:var(--gold);border-color:var(--ink)}
+.k .l{font-size:13px;color:var(--soft);font-weight:500}.k.hl .l{color:var(--ink)}
+.k .n{font-size:32px;font-weight:800;line-height:1.15;margin:4px 0 2px}
+.k .s{font-size:12.5px;color:var(--soft);overflow-wrap:anywhere}.k.hl .s{color:#3d3527}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+.box{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:16px}
+.grid .box{margin-bottom:0}
+.box h2{font-size:17px;margin:0 0 10px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;font-weight:500;color:var(--soft);font-size:12.5px;padding:4px 6px;border-bottom:1px solid var(--line)}
+td{padding:7px 6px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+.bars .row{display:grid;grid-template-columns:52px minmax(0,1fr) 70px;align-items:center;gap:8px;font-size:13px;margin:3px 0}
+.bars .track{height:14px;background:#f1ebdd;border-radius:7px;position:relative;overflow:hidden}
+.bars .v{position:absolute;inset:0 auto 0 0;background:var(--blue);border-radius:7px}
+.bars .u{position:absolute;inset:0 auto 0 0;background:var(--gold);border-radius:7px}
+.bars .num{text-align:right;color:var(--soft);font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--soft);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.mail{word-break:break-all}
+.foot{color:var(--soft);font-size:13px;padding:6px 0 40px}
+.err{background:#fde8e4;border:2px solid #c0392b;color:#7a1d12;border-radius:12px;padding:10px 14px;margin-bottom:14px;display:none}
+.lock{max-width:420px;margin:70px auto;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:24px;box-shadow:6px 6px 0 var(--ink)}
+.lock input{width:100%;font:16px Rubik,sans-serif;padding:11px 12px;border:2px solid var(--ink);border-radius:10px;margin:10px 0}
+.muted{color:var(--soft)}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:minmax(0,1fr)}.grid .box{margin-bottom:0}}
+@media(max-width:520px){h1{font-size:24px}.live .n{font-size:42px}.logo small{display:none}.k .n{font-size:26px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="/"><svg viewBox="0 0 60 55" aria-hidden="true"><path d="M8 4h22a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H16l-7 5v-5H8a6 6 0 0 1-6-6V10a6 6 0 0 1 6-6z" fill="#2546d8"/><path d="M28 14h22a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6h-1v5l-7-5H28a6 6 0 0 1-6-6V20a6 6 0 0 1 6-6z" fill="#d9480f" stroke="#ffc93c" stroke-width="2"/><path d="M14 26h22a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H22l-7 5v-5h-1a6 6 0 0 1-6-6V32a6 6 0 0 1 6-6z" fill="#17130d" stroke="#ffc93c" stroke-width="2"/><circle cx="19" cy="37" r="2" fill="#ffc93c"/><circle cx="25" cy="37" r="2" fill="#ffc93c"/><circle cx="31" cy="37" r="2" fill="#ffc93c"/></svg>Groups <small>admin</small></a>
+  <span class="sp"></span>
+  <a class="btn" href="/" target="_blank" rel="noopener">Website</a>
+  <button class="btn dark" id="lockBtn" type="button" hidden>Lock</button>
+</div></nav>
+
+<div class="wrap" id="lockView" hidden>
+  <div class="lock">
+    <h2 style="margin:0 0 4px">Admin key</h2>
+    <p class="muted" style="margin:0">Paste your private admin key, or open your admin link once on this device.</p>
+    <form id="keyForm"><input id="keyIn" autocomplete="off" placeholder="Admin key" aria-label="Admin key"><button class="btn dark" type="submit">Open</button></form>
+    <p class="muted" id="keyErr" style="color:#c0392b" hidden>That key didn't work.</p>
+  </div>
+</div>
+
+<main class="wrap" id="app" hidden>
+  <h1>How 613 Groups is doing</h1>
+  <p class="sub">Updates every 5 seconds · <span id="ago">loading…</span></p>
+  <div class="err" id="err">Can't reach the numbers right now. Trying again…</div>
+
+  <section class="live">
+    <span class="dot" id="dot"></span>
+    <div class="t"><b>On the website right now</b><span>People with 613groups.com open on their screen · your own visits are not counted</span></div>
+    <div class="n" id="liveN">–</div>
+  </section>
+
+  <section class="kpis">
+    <div class="k hl"><div class="l">People in your chats (exact)</div><div class="n" id="kChat">–</div><div class="s" id="kChatS"></div></div>
+    <div class="k"><div class="l">Website visitors (7 days)</div><div class="n" id="kVis">–</div><div class="s" id="kVisS"></div></div>
+    <div class="k"><div class="l">Updates list members</div><div class="n" id="kList">–</div><div class="s">updates@613groups.com</div></div>
+    <div class="k"><div class="l">Sign-ups</div><div class="n" id="kSign">–</div><div class="s" id="kSignS"></div></div>
+    <div class="k"><div class="l">Join emails (7 days)</div><div class="n" id="kMail">–</div><div class="s" id="kMailS"></div></div>
+  </section>
+
+  <div class="grid">
+    <section class="box"><h2>Website visits, last 14 days</h2><div class="bars" id="bars"></div>
+      <div class="legend"><span><i style="background:var(--gold)"></i>Visitors</span><span><i style="background:var(--blue)"></i>Page views</span></div>
+      <p class="muted" style="font-size:13px;margin:8px 0 0" id="allTime"></p></section>
+    <div>
+      <section class="box" style="margin-bottom:16px"><h2>Members in each chat</h2><table><thead><tr><th>Chat</th><th class="r">People</th></tr></thead><tbody id="chats"></tbody></table></section>
+      <section class="box"><h2>Curate Spot clicks (partner chat)</h2><table><thead><tr><th></th><th class="r">Today</th><th class="r">7 days</th><th class="r">All time</th></tr></thead><tbody id="curate"></tbody></table></section>
+    </div>
+  </div>
+
+  <div class="grid">
+    <section class="box"><h2>What visitors clicked</h2><table><thead><tr><th>Button</th><th class="r">7 days</th><th class="r">All time</th></tr></thead><tbody id="clicks"></tbody></table></section>
+    <section class="box"><h2>Where visitors came from (30 days)</h2><table><thead><tr><th>Site</th><th class="r">Visits</th></tr></thead><tbody id="refs"></tbody></table></section>
+  </div>
+
+  <section class="box"><h2>Latest sign-ups for updates</h2><table><thead><tr><th>When</th><th>Name</th><th>Email</th><th>Interested in</th><th>Result</th></tr></thead><tbody id="recent"></tbody></table></section>
+
+  <p class="foot">Live count: every 5 seconds. Other numbers: recounted every 5 minutes (last recount <span id="upd">–</span>). · <a id="sheet" href="#" target="_blank" rel="noopener">Open the sign-up sheet</a></p>
+</main>
+
+<script>
+const API='https://script.google.com/macros/s/AKfycbw4Yw2qSCvow1DspmM0Vfst7Oo0LO85xZQyPlM5FdVrcNvv2IICXDrNDd-ZS2H3Lp5CrQ/exec';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>typeof n==='number'?n.toLocaleString('en-US'):esc(n==null?'–':n);
+const LABELS={view:'Page views',join_gmail:'Join with Gmail',join_email:'Join with other email app',open_chat:'Opened a chat link',signup:'Signed up for updates',share_copy:'Copied the link',share_email:'Shared by email',share_more:'Shared (phone share menu)',sticky_join:'Sticky Join button (phones)'};
+
+// this device never counts as a visitor
+try{localStorage.setItem('notrack','1');}catch(_){}
+
+let KEY='';
+try{const m=location.hash.match(/k=([A-Za-z0-9]+)/);if(m){localStorage.setItem('adminKey',m[1]);history.replaceState(null,'',location.pathname);}KEY=localStorage.getItem('adminKey')||'';}catch(_){}
+
+function showLock(bad){$('app').hidden=true;$('lockBtn').hidden=true;$('lockView').hidden=false;$('keyErr').hidden=!bad;}
+$('keyForm').addEventListener('submit',e=>{e.preventDefault();KEY=$('keyIn').value.trim();try{localStorage.setItem('adminKey',KEY);}catch(_){}start();});
+$('lockBtn').addEventListener('click',()=>{try{localStorage.removeItem('adminKey');}catch(_){}KEY='';clearInterval(timer);showLock(false);});
+
+let last=0,lastLive=null,timer=null,busy=false,lastUpd='';
+function setText(id,v){const el=$(id);if(el.textContent!==String(v))el.textContent=v;}
+
+function render(j){
+  const n=j.live;
+  if(lastLive!==null&&n!==lastLive){$('liveN').classList.add('bump');setTimeout(()=>$('liveN').classList.remove('bump'),250);}
+  lastLive=n;setText('liveN',n);
+  const d=j.d||{};
+  if(d.updated===lastUpd)return; // big numbers unchanged
+  lastUpd=d.updated;
+  setText('upd',d.updated||'–');
+  setText('kChat',fmt(d.totalChat));$('kChatS').textContent='each person counted once · '+fmt(d.sumChat)+' spots across all the chats';
+  const vi=d.visitors||{},vw=d.views||{};
+  setText('kVis',fmt(vi.d7));$('kVisS').textContent=fmt(vi.today)+' today · '+fmt(vw.d7)+' page views';
+  setText('kList',fmt(d.listCount));
+  const sg=d.sign||{};setText('kSign',fmt(sg.all));$('kSignS').textContent=fmt(sg.d7)+' this week · '+fmt(sg.today)+' today';
+  const ml=d.mail||{};setText('kMail',fmt(ml.req7));$('kMailS').textContent=fmt(ml.unread)+' unread · '+fmt(ml.req30)+' in 30 days';
+  const days=d.days||[];const mx=Math.max(1,...days.map(x=>x.v));
+  $('bars').innerHTML=days.map(x=>`<div class="row"><span>${esc(x.label)}</span><div class="track"><div class="v" style="width:${x.v/mx*100}%"></div><div class="u" style="width:${x.u/mx*100}%"></div></div><span class="num">${fmt(x.u)} / ${fmt(x.v)}</span></div>`).join('');
+  $('allTime').textContent='All time: '+fmt(vi.all)+' visitors, '+fmt(vw.all)+' page views';
+  $('chats').innerHTML=(d.chats||[]).map(c=>`<tr><td>${esc(c.name)}</td><td class="r"><b>${fmt(c.count)}</b></td></tr>`).join('');
+  const cu=d.curate||{join:{},open:{}};
+  $('curate').innerHTML=`<tr><td>Join</td><td class="r">${fmt(cu.join.today)}</td><td class="r">${fmt(cu.join.d7)}</td><td class="r">${fmt(cu.join.all)}</td></tr><tr><td>Open chat</td><td class="r">${fmt(cu.open.today)}</td><td class="r">${fmt(cu.open.d7)}</td><td class="r">${fmt(cu.open.all)}</td></tr><tr><td>Different people</td><td class="r" colspan="3">${fmt(cu.people)}</td></tr>`;
+  const cl=d.clicks||{};
+  $('clicks').innerHTML=Object.keys(cl).filter(k=>k!=='view').map(k=>`<tr><td>${esc(LABELS[k]||k)}</td><td class="r">${fmt(cl[k].d7)}</td><td class="r">${fmt(cl[k].all)}</td></tr>`).join('');
+  $('refs').innerHTML=(d.refs||[]).map(r=>`<tr><td>${esc(r.k)}</td><td class="r">${fmt(r.v)}</td></tr>`).join('')||'<tr><td class="muted">No data yet</td><td></td></tr>';
+  $('recent').innerHTML=(d.recent||[]).map(r=>`<tr><td>${esc(r.when)}</td><td>${esc(r.name)}</td><td class="mail">${esc(r.email)}</td><td>${esc(r.chats)}</td><td>${esc(r.result)}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">No sign-ups yet</td></tr>';
+  if(d.sheetUrl&&/^https:\/\/docs\.google\.com\//.test(d.sheetUrl))$('sheet').href=d.sheetUrl;
+}
+
+async function tick(){
+  if(busy||!KEY)return;busy=true;
+  try{
+    const r=await fetch(API+'?admin='+encodeURIComponent(KEY)+'&t='+Date.now(),{credentials:'omit',cache:'no-store'});
+    const j=await r.json();
+    if(j.error==='key'){clearInterval(timer);try{localStorage.removeItem('adminKey');}catch(_){}showLock(true);return;}
+    $('lockView').hidden=true;$('app').hidden=false;$('lockBtn').hidden=false;
+    render(j);last=Date.now();$('err').style.display='none';$('dot').classList.remove('off');
+  }catch(e){$('err').style.display='block';$('dot').classList.add('off');}
+  finally{busy=false;}
+}
+setInterval(()=>{if(last)setText('ago','last check '+Math.round((Date.now()-last)/1000)+'s ago');},1000);
+function start(){clearInterval(timer);tick();timer=setInterval(()=>{if(document.visibilityState==='visible')tick();},5000);}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')tick();});
+if(KEY)start();else showLock(false);
+</script>
+</body>
+</html>
