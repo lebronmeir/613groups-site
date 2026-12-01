@@ -130,6 +130,8 @@ tr.tap td{cursor:pointer}tr.tap:hover td{background:#fbf6e8}
 
   <section class="chat4" id="chat4"></section>
 
+  <section class="box"><h2>Google Forms <a href="#" data-d="form:all" style="font-size:13px;font-weight:500">all responses ›</a></h2><div class="scroll"><table><thead><tr><th>Form</th><th class="r">Today</th><th class="r">7 days</th><th class="r">All time</th><th>Last response</th></tr></thead><tbody id="forms"></tbody></table></div></section>
+
   <section class="kpis">
     <div class="k hl tap" data-d="people" tabindex="0"><div class="l">People in your chats (exact)</div><div class="n" id="kChat">–</div><div class="s" id="kChatS"></div></div>
     <div class="k tap" data-d="visits" tabindex="0"><div class="l">Website visitors (7 days)</div><div class="n" id="kVis">–</div><div class="s" id="kVisS"></div></div>
@@ -186,7 +188,7 @@ function setText(id,v){const el=$(id);if(el.textContent!==String(v))el.textConte
 function render(j){
   const n=j.live;
   if(lastLive!==null&&n!==lastLive){$('liveN').classList.add('bump');setTimeout(()=>$('liveN').classList.remove('bump'),250);}
-  lastLive=n;setText('liveN',n);WHO=j.who||[];if(OPEN==='live')openDet('live',true);drawChat4();
+  lastLive=n;setText('liveN',n);drawForms(j.forms||[]);WHO=j.who||[];if(OPEN==='live')openDet('live',true);drawChat4();
   const d=j.d||{};
   if(d.updated===lastUpd)return; // big numbers unchanged
   lastUpd=d.updated;
@@ -233,7 +235,7 @@ function drawChat4(){
 async function loadDet(force){
   if(DET&&!force&&now()-DETAT<60000)return DET;
   if(DETWAIT)return DETWAIT;
-  DETWAIT=(async()=>{try{const r=await fetch(API+'?admin='+encodeURIComponent(KEY)+'&detail=1&t='+now(),{credentials:'omit',cache:'no-store'});const j=await r.json();if(j.det){DET=j.det;DETAT=now();if(j.live)WHO=j.live;drawChat4();}}catch(_){}finally{DETWAIT=null;}return DET;})();
+  DETWAIT=(async()=>{try{const r=await fetch(API+'?admin='+encodeURIComponent(KEY)+'&detail=1&t='+now(),{credentials:'omit',cache:'no-store'});const j=await r.json();if(j.det){DET=j.det;DET.forms=(j.forms&&j.forms.forms)||[];DET.formsAt=j.forms&&j.forms.at;DETAT=now();if(j.live)WHO=j.live;drawChat4();}}catch(_){}finally{DETWAIT=null;}return DET;})();
   return DETWAIT;
 }
 
@@ -263,6 +265,28 @@ function eventTable(evs,limit){
 }
 function minis(arr){return `<div class="mini">${arr.map(a=>`<div><b>${fmt(a[1])}</b><span>${esc(a[0])}</span></div>`).join('')}</div>`;}
 function box(t,h){return `<section class="box"><h2>${t}</h2>${h}</section>`;}
+
+
+let FSIG='';
+function drawForms(fs){
+  const sig=JSON.stringify(fs);if(sig===FSIG)return;FSIG=sig;
+  $('forms').innerHTML=fs.map((f,i)=>`<tr class="tap" data-d="form:${i}"><td>${esc(f.name)}${f.open?'':' <span class="tag" style="background:#999">closed</span>'}${f.error?' <span class="tag" style="background:#c0392b">error</span>':''}</td><td class="r">${fmt(f.today)}</td><td class="r">${fmt(f.d7)}</td><td class="r"><b>${fmt(f.total)}</b></td><td class="ago">${f.last?ago(f.last):'never'}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">Loading…</td></tr>';
+}
+function formDetail(list,title){
+  // list: [{form, row}]
+  const rows=list;
+  const qs=[];rows.forEach(x=>x.r.a.forEach(a=>{if(!qs.includes(a[0]))qs.push(a[0]);}));
+  const choices={};rows.forEach(x=>x.r.a.forEach(a=>{String(a[1]).split(', ').forEach(v=>{if(!v)return;const k=a[0]+'␟'+v;choices[k]=(choices[k]||0)+1;});}));
+  const byQ={};Object.keys(choices).forEach(k=>{const [q,v]=k.split('␟');(byQ[q]=byQ[q]||[]).push([v,choices[k]]);});
+  const short=Object.keys(byQ).filter(q=>byQ[q].length<=15);
+  const people=new Set(rows.map(x=>x.r.e).filter(Boolean)).size;
+  const tm=rows.map(x=>({t:x.r.t}));
+  return minis([['responses',rows.length],['different people',people],['today',rows.filter(x=>dayKey(x.r.t)===dayKey(now())).length],['7 days',rows.filter(x=>now()-x.r.t<=7*864e5).length]])+
+    box('Responses per day (30 days)',colChart(joinsPerDay(tm,30),'responses'))+
+    box('Responses per hour (last 48 hours)',colChart(joinsPerHour(tm,48),'responses'))+
+    short.map(q=>box(esc(q),`<table><tbody>${byQ[q].sort((a,b)=>b[1]-a[1]).map(c=>`<tr><td>${esc(c[0])}</td><td class="r"><b>${c[1]}</b></td></tr>`).join('')}</tbody></table>`)).join('')+
+    box('Every response, newest first',`<input class="find" placeholder="Search an email or answer…" data-filter="fr"><div class="scroll"><table><thead><tr><th>When</th>${title==='all'?'<th>Form</th>':''}<th>Email</th>${qs.map(q=>`<th>${esc(q)}</th>`).join('')}</tr></thead><tbody data-list="fr">${rows.map(x=>{const m={};x.r.a.forEach(a=>m[a[0]]=a[1]);return `<tr data-q="${esc((x.r.e+' '+x.r.a.map(a=>a[1]).join(' ')+' '+x.f).toLowerCase())}"><td>${dts(x.r.t)}<div class="ago">${ago(x.r.t)}</div></td>${title==='all'?`<td>${esc(x.f)}</td>`:''}<td class="mail">${esc(x.r.e||'–')}</td>${qs.map(q=>`<td>${esc(m[q]||'')}</td>`).join('')}</tr>`;}).join('')||'<tr><td class="muted">No responses yet</td></tr>'}</tbody></table></div>`);
+}
 
 async function openDet(what,quiet){
   OPEN=what;$('det').classList.add('on');document.body.style.overflow='hidden';
@@ -322,6 +346,14 @@ async function openDet(what,quiet){
     const v=what.slice(4);T('Visitor '+v);const f=evs.filter(e=>e[2]===v);const live=(WHO||[]).find(x=>x.v===v);
     $('detB').innerHTML=minis([['things they did',f.length],['first seen',0],['joined a chat',f.filter(e=>/^join_/.test(e[1])).length?'Yes':'No'],['on the site now',live?'Yes':'No']]).replace('<b>0</b><span>first seen','<b style="font-size:16px">'+(f.length?dt(f[f.length-1][0]):'–')+'</b><span>first seen')+
       box('What this visitor did, newest first',eventTable(f,500))+'<p class="muted" style="font-size:13px">A visitor is one phone or computer. We don\'t know their name unless they sign up or email to join.</p>';
+  } else if(what.startsWith('form:')){
+    const fs=d.forms||[];const k=what.slice(5);
+    if(k==='all'){T('All Google Form responses');const list=[];fs.forEach(f=>(f.rows||[]).forEach(r=>list.push({f:f.name,r})));list.sort((a,b)=>b.r.t-a.r.t);$('detB').innerHTML=formDetail(list,'all')+box('Your forms',`<table><tbody>${fs.map((f,i)=>`<tr class="tap" data-d="form:${i}"><td>${esc(f.name)}</td><td class="r">${fmt(f.total)} responses</td></tr>`).join('')}</tbody></table>`);}
+    else{const f=fs[+k];if(!f){$('detB').innerHTML='<div class="loading">Form not found.</div>';return;}T(f.name);
+      $('detB').innerHTML=(f.error?`<div class="err" style="display:block">Couldn't read this form: ${esc(f.error)}</div>`:'')+
+        `<p class="muted">${f.open?'Taking responses':'Closed (not taking responses)'}${f.url&&/^https:\/\/docs\.google\.com\//.test(f.url)?` · <a href="${esc(f.url)}" target="_blank" rel="noopener">Open the form</a>`:''}${f.total>(f.rows||[]).length?` · showing the latest ${(f.rows||[]).length} of ${f.total}`:''}</p>`+
+        formDetail((f.rows||[]).map(r=>({f:f.name,r})),'one');}
+    if(d.formsAt)$('detAgo').textContent='forms from '+ago(d.formsAt);
   } else if(what==='list'){
     T('Updates list members');
     $('detB').innerHTML=minis([['members',d.list.length],['',''],['',''],['','']]).replace(/<div><b><\/b><span><\/span><\/div>/g,'')+box('Everyone on updates@613groups.com',`<input class="find" placeholder="Search an email…" data-filter="ul"><table><tbody data-list="ul">${d.list.map(e=>`<tr data-q="${esc(e.toLowerCase())}"><td class="mail">${esc(e)}</td></tr>`).join('')}</tbody></table>`);
