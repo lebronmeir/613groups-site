@@ -61,6 +61,43 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 .muted{color:var(--soft)}
 @media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:minmax(0,1fr)}.grid .box{margin-bottom:0}}
 @media(max-width:520px){h1{font-size:24px}.live .n{font-size:42px}.logo small{display:none}.k .n{font-size:26px}}
+
+.chat4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.c4{background:var(--card);border:3px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:4px 4px 0 var(--ink);text-align:left;font:inherit;color:inherit;cursor:pointer}
+.c4 .l{font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}.c4 .l i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.c4 .n{font-size:36px;font-weight:800;line-height:1.1;margin:6px 0 2px}
+.c4 .s{font-size:12.5px;color:var(--soft)}.c4 .s b{color:var(--green)}
+.tap{cursor:pointer;position:relative;transition:transform .12s}
+.tap:hover{transform:translateY(-2px)}
+.k.tap::after,.live.tap::after,.c4::after{content:'Details ›';position:absolute;right:12px;bottom:8px;font-size:11.5px;font-weight:600;color:var(--blue)}
+.c4{position:relative;padding-bottom:28px}.k.tap{padding-bottom:28px}.live.tap{padding-bottom:26px}.live.tap::after{color:var(--gold);bottom:6px}
+.k.hl.tap::after{color:var(--ink)}
+tr.tap td{cursor:pointer}tr.tap:hover td{background:#fbf6e8}
+.bars .row.tap{cursor:pointer}.bars .row.tap:hover span:first-child{color:var(--blue);text-decoration:underline}
+#det{position:fixed;inset:0;z-index:30;background:var(--wash);overflow:auto;display:none}
+#det.on{display:block}
+#det .top{position:sticky;top:0;background:var(--gold);border-bottom:3px solid var(--ink);z-index:2}
+#det .top .wrap{display:flex;align-items:center;gap:12px;min-height:60px}
+#det h2.t{margin:0;font-size:20px;flex:1}
+#det .body{padding:18px 20px 60px}
+.mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.mini div{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 12px}.mini b{display:block;font-size:24px}.mini span{font-size:12.5px;color:var(--soft)}
+.cols{display:flex;align-items:flex-end;gap:2px;height:120px;border-bottom:1px solid var(--line);padding-top:6px}
+.cols div{flex:1;background:var(--blue);border-radius:3px 3px 0 0;min-height:1px;position:relative}
+.cols div.z{background:#efe7d6}
+.cols div:hover{background:var(--orange)}
+.axis{display:flex;justify-content:space-between;font-size:11.5px;color:var(--soft);margin-top:4px}
+.tip{font-size:13px;color:var(--soft);min-height:18px;margin-top:4px}
+.find{width:100%;font:15px Rubik,sans-serif;padding:10px 12px;border:2px solid var(--line);border-radius:10px;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px;font:500 13px Rubik,sans-serif;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tag{display:inline-block;font-size:11px;font-weight:600;border-radius:6px;padding:1px 6px;margin:1px 3px 1px 0;color:#fff}
+.more{margin-top:10px}
+.scroll{overflow-x:auto}
+.ago{color:var(--soft);font-size:12.5px;white-space:nowrap}
+.loading{padding:40px 0;text-align:center;color:var(--soft)}
+@media(max-width:900px){.chat4{grid-template-columns:repeat(2,minmax(0,1fr))}.mini{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -85,18 +122,20 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
   <p class="sub">Updates every 5 seconds · <span id="ago">loading…</span></p>
   <div class="err" id="err">Can't reach the numbers right now. Trying again…</div>
 
-  <section class="live">
+  <section class="live tap" data-d="live" tabindex="0">
     <span class="dot" id="dot"></span>
     <div class="t"><b>On the website right now</b><span>People with 613groups.com open on their screen · your own visits are not counted</span></div>
     <div class="n" id="liveN">–</div>
   </section>
 
+  <section class="chat4" id="chat4"></section>
+
   <section class="kpis">
-    <div class="k hl"><div class="l">People in your chats (exact)</div><div class="n" id="kChat">–</div><div class="s" id="kChatS"></div></div>
-    <div class="k"><div class="l">Website visitors (7 days)</div><div class="n" id="kVis">–</div><div class="s" id="kVisS"></div></div>
-    <div class="k"><div class="l">Updates list members</div><div class="n" id="kList">–</div><div class="s">updates@613groups.com</div></div>
-    <div class="k"><div class="l">Sign-ups</div><div class="n" id="kSign">–</div><div class="s" id="kSignS"></div></div>
-    <div class="k"><div class="l">Join emails (7 days)</div><div class="n" id="kMail">–</div><div class="s" id="kMailS"></div></div>
+    <div class="k hl tap" data-d="people" tabindex="0"><div class="l">People in your chats (exact)</div><div class="n" id="kChat">–</div><div class="s" id="kChatS"></div></div>
+    <div class="k tap" data-d="visits" tabindex="0"><div class="l">Website visitors (7 days)</div><div class="n" id="kVis">–</div><div class="s" id="kVisS"></div></div>
+    <div class="k tap" data-d="list" tabindex="0"><div class="l">Updates list members</div><div class="n" id="kList">–</div><div class="s">updates@613groups.com</div></div>
+    <div class="k tap" data-d="signups" tabindex="0"><div class="l">Sign-ups</div><div class="n" id="kSign">–</div><div class="s" id="kSignS"></div></div>
+    <div class="k tap" data-d="joins" tabindex="0"><div class="l">Join emails (7 days)</div><div class="n" id="kMail">–</div><div class="s" id="kMailS"></div></div>
   </section>
 
   <div class="grid">
@@ -114,10 +153,15 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
     <section class="box"><h2>Where visitors came from (30 days)</h2><table><thead><tr><th>Site</th><th class="r">Visits</th></tr></thead><tbody id="refs"></tbody></table></section>
   </div>
 
-  <section class="box"><h2>Latest sign-ups for updates</h2><table><thead><tr><th>When</th><th>Name</th><th>Email</th><th>Interested in</th><th>Result</th></tr></thead><tbody id="recent"></tbody></table></section>
+  <section class="box"><h2>Latest sign-ups for updates <a href="#" data-d="signups" style="font-size:13px;font-weight:500">see all ›</a></h2><table><thead><tr><th>When</th><th>Name</th><th>Email</th><th>Interested in</th><th>Result</th></tr></thead><tbody id="recent"></tbody></table></section>
 
   <p class="foot">Live count: every 5 seconds. Other numbers: recounted every 5 minutes (last recount <span id="upd">–</span>). · <a id="sheet" href="#" target="_blank" rel="noopener">Open the sign-up sheet</a></p>
 </main>
+
+<div id="det" role="dialog" aria-modal="true" aria-labelledby="detT">
+  <div class="top"><div class="wrap"><button class="btn" type="button" id="detBack">‹ Back</button><h2 class="t" id="detT"></h2><span class="ago" id="detAgo"></span></div></div>
+  <div class="wrap body" id="detB"></div>
+</div>
 
 <script>
 const API='https://script.google.com/macros/s/AKfycbw4Yw2qSCvow1DspmM0Vfst7Oo0LO85xZQyPlM5FdVrcNvv2IICXDrNDd-ZS2H3Lp5CrQ/exec';
@@ -142,7 +186,7 @@ function setText(id,v){const el=$(id);if(el.textContent!==String(v))el.textConte
 function render(j){
   const n=j.live;
   if(lastLive!==null&&n!==lastLive){$('liveN').classList.add('bump');setTimeout(()=>$('liveN').classList.remove('bump'),250);}
-  lastLive=n;setText('liveN',n);
+  lastLive=n;setText('liveN',n);WHO=j.who||[];if(OPEN==='live')openDet('live',true);drawChat4();
   const d=j.d||{};
   if(d.updated===lastUpd)return; // big numbers unchanged
   lastUpd=d.updated;
@@ -154,17 +198,157 @@ function render(j){
   const sg=d.sign||{};setText('kSign',fmt(sg.all));$('kSignS').textContent=fmt(sg.d7)+' this week · '+fmt(sg.today)+' today';
   const ml=d.mail||{};setText('kMail',fmt(ml.req7));$('kMailS').textContent=fmt(ml.unread)+' unread · '+fmt(ml.req30)+' in 30 days';
   const days=d.days||[];const mx=Math.max(1,...days.map(x=>x.v));
-  $('bars').innerHTML=days.map(x=>`<div class="row"><span>${esc(x.label)}</span><div class="track"><div class="v" style="width:${x.v/mx*100}%"></div><div class="u" style="width:${x.u/mx*100}%"></div></div><span class="num">${fmt(x.u)} / ${fmt(x.v)}</span></div>`).join('');
+  $('bars').innerHTML=days.map(x=>`<div class="row tap" data-d="day:${esc(x.label)}"><span>${esc(x.label)}</span><div class="track"><div class="v" style="width:${x.v/mx*100}%"></div><div class="u" style="width:${x.u/mx*100}%"></div></div><span class="num">${fmt(x.u)} / ${fmt(x.v)}</span></div>`).join('');
   $('allTime').textContent='All time: '+fmt(vi.all)+' visitors, '+fmt(vw.all)+' page views';
-  $('chats').innerHTML=(d.chats||[]).map(c=>`<tr><td>${esc(c.name)}</td><td class="r"><b>${fmt(c.count)}</b></td></tr>`).join('');
+  $('chats').innerHTML=(d.chats||[]).map((c,i)=>`<tr class="tap" data-d="chat:${i}"><td><i class="tag" style="background:${CC[i]}">&nbsp;</i>${esc(c.name)}</td><td class="r"><b>${fmt(c.count)}</b></td></tr>`).join('');
+  CHATS=d.chats||[];drawChat4();
   const cu=d.curate||{join:{},open:{}};
-  $('curate').innerHTML=`<tr><td>Join</td><td class="r">${fmt(cu.join.today)}</td><td class="r">${fmt(cu.join.d7)}</td><td class="r">${fmt(cu.join.all)}</td></tr><tr><td>Open chat</td><td class="r">${fmt(cu.open.today)}</td><td class="r">${fmt(cu.open.d7)}</td><td class="r">${fmt(cu.open.all)}</td></tr><tr><td>Different people</td><td class="r" colspan="3">${fmt(cu.people)}</td></tr>`;
+  $('curate').innerHTML=`<tr class="tap" data-d="curate"><td>Join</td><td class="r">${fmt(cu.join.today)}</td><td class="r">${fmt(cu.join.d7)}</td><td class="r">${fmt(cu.join.all)}</td></tr><tr class="tap" data-d="curate"><td>Open chat</td><td class="r">${fmt(cu.open.today)}</td><td class="r">${fmt(cu.open.d7)}</td><td class="r">${fmt(cu.open.all)}</td></tr><tr class="tap" data-d="curate"><td>Different people</td><td class="r" colspan="3">${fmt(cu.people)}</td></tr>`;
   const cl=d.clicks||{};
-  $('clicks').innerHTML=Object.keys(cl).filter(k=>k!=='view').map(k=>`<tr><td>${esc(LABELS[k]||k)}</td><td class="r">${fmt(cl[k].d7)}</td><td class="r">${fmt(cl[k].all)}</td></tr>`).join('');
-  $('refs').innerHTML=(d.refs||[]).map(r=>`<tr><td>${esc(r.k)}</td><td class="r">${fmt(r.v)}</td></tr>`).join('')||'<tr><td class="muted">No data yet</td><td></td></tr>';
+  $('clicks').innerHTML=Object.keys(cl).filter(k=>k!=='view').map(k=>`<tr class="tap" data-d="ev:${esc(k)}"><td>${esc(LABELS[k]||k)}</td><td class="r">${fmt(cl[k].d7)}</td><td class="r">${fmt(cl[k].all)}</td></tr>`).join('');
+  $('refs').innerHTML=(d.refs||[]).map(r=>`<tr class="tap" data-d="ref:${esc(r.k)}"><td>${esc(r.k)}</td><td class="r">${fmt(r.v)}</td></tr>`).join('')||'<tr><td class="muted">No data yet</td><td></td></tr>';
   $('recent').innerHTML=(d.recent||[]).map(r=>`<tr><td>${esc(r.when)}</td><td>${esc(r.name)}</td><td class="mail">${esc(r.email)}</td><td>${esc(r.chats)}</td><td>${esc(r.result)}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">No sign-ups yet</td></tr>';
   if(d.sheetUrl&&/^https:\/\/docs\.google\.com\//.test(d.sheetUrl))$('sheet').href=d.sheetUrl;
 }
+
+
+/* ---------- the 4 chats on top + details for everything ---------- */
+const CC=['#2546d8','#d9480f','#17130d','#1f9d5c'];
+let CHATS=[],WHO=[],DET=null,DETAT=0,OPEN='',DETWAIT=null;
+const now=()=>Date.now();
+const dt=t=>new Date(t).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+const dts=t=>new Date(t).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit'});
+function ago(t){const s=Math.max(0,Math.round((now()-t)/1000));if(s<60)return s+' sec ago';const m=Math.round(s/60);if(m<60)return m+' min ago';const h=Math.round(m/60);if(h<48)return h+' hr ago';return Math.round(h/24)+' days ago';}
+function dur(ms){const s=Math.max(0,Math.round(ms/1000));const m=Math.floor(s/60);return m?m+' min '+(s%60)+' sec':s+' sec';}
+const dayKey=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+
+function drawChat4(){
+  const det=DET&&DET.chats;
+  $('chat4').innerHTML=CHATS.map((c,i)=>{
+    let extra='Tap for members and join times';
+    if(det&&det[i]){const ms=det[i].members;const t=ms.filter(m=>dayKey(m.t)===dayKey(now())).length;const w=ms.filter(m=>now()-m.t<=7*864e5).length;extra=`<b>+${t}</b> joined today · +${w} this week`;}
+    return `<button type="button" class="c4" data-d="chat:${i}"><div class="l"><i style="background:${CC[i]}"></i>${esc(c.name)}</div><div class="n">${fmt(c.count)}</div><div class="s">${extra}</div></button>`;}).join('');
+}
+
+async function loadDet(force){
+  if(DET&&!force&&now()-DETAT<60000)return DET;
+  if(DETWAIT)return DETWAIT;
+  DETWAIT=(async()=>{try{const r=await fetch(API+'?admin='+encodeURIComponent(KEY)+'&detail=1&t='+now(),{credentials:'omit',cache:'no-store'});const j=await r.json();if(j.det){DET=j.det;DETAT=now();if(j.live)WHO=j.live;drawChat4();}}catch(_){}finally{DETWAIT=null;}return DET;})();
+  return DETWAIT;
+}
+
+function colChart(arr,label){ // arr of [label, value, sub]
+  const mx=Math.max(1,...arr.map(a=>a[1]));const id='c'+Math.random().toString(36).slice(2,7);
+  const html=`<div class="cols" data-tipfor="${id}">${arr.map(a=>`<div class="${a[1]?'':'z'}" style="height:${a[1]?Math.max(3,a[1]/mx*100):2}%" data-tip="${esc(a[0]+': '+a[1]+' '+label+(a[2]!=null?' · '+a[2]+' people':''))}"></div>`).join('')}</div><div class="axis"><span>${esc(arr[0]?arr[0][0]:'')}</span><span>${esc(arr.length?arr[arr.length-1][0]:'')}</span></div><div class="tip" id="${id}">Tap or point at a bar to see its number.</div>`;
+  return html;
+}
+document.addEventListener('mouseover',e=>{const b=e.target.closest('.cols div');if(!b)return;const t=$(b.parentElement.dataset.tipfor);if(t)t.textContent=b.dataset.tip;});
+document.addEventListener('click',e=>{const b=e.target.closest('.cols div');if(!b)return;const t=$(b.parentElement.dataset.tipfor);if(t)t.textContent=b.dataset.tip;});
+
+function chatTags(id){const out=[];(DET.chats||[]).forEach((c,i)=>{if(c._set&&c._set.has(id))out.push(`<span class="tag" style="background:${CC[i]}">${esc(c.name)}</span>`);});return out.join('');}
+function prep(){(DET.chats||[]).forEach(c=>{if(!c._set)c._set=new Set(c.members.map(m=>m.id));});}
+
+function memberTable(list,showTags){
+  return `<input class="find" placeholder="Search a name…" data-filter="mt"><div class="scroll"><table><thead><tr><th>Name</th>${showTags?'<th>Chats</th>':''}<th>Joined</th><th></th></tr></thead><tbody data-list="mt">${list.map(m=>`<tr data-q="${esc((m.n||'').toLowerCase())}"><td>${esc(m.n||'(no name)')}</td>${showTags?`<td>${chatTags(m.id)}</td>`:''}<td>${m.t?dt(m.t):'–'}</td><td class="ago">${m.t?ago(m.t):''}</td></tr>`).join('')}</tbody></table></div>`;
+}
+document.addEventListener('input',e=>{const f=e.target.closest('[data-filter]');if(!f)return;const q=f.value.trim().toLowerCase();document.querySelectorAll(`[data-list="${f.dataset.filter}"] tr`).forEach(r=>{r.style.display=!q||r.dataset.q.includes(q)?'':'none';});});
+
+function joinsPerDay(members,days){const out=[];for(let i=days-1;i>=0;i--){const d=new Date(now()-i*864e5);const k=dayKey(d);out.push([d.toLocaleDateString('en-US',{month:'short',day:'numeric'}),members.filter(m=>m.t&&dayKey(m.t)===k).length]);}return out;}
+function joinsPerHour(members,hours){const out=[];const h0=Math.floor(now()/36e5);for(let i=hours-1;i>=0;i--){const h=h0-i;out.push([new Date(h*36e5).toLocaleString('en-US',{weekday:'short',hour:'numeric'}),members.filter(m=>m.t&&Math.floor(m.t/36e5)===h).length]);}return out;}
+
+const EVN={view:'Opened the site',join_gmail:'Join with Gmail',join_email:'Join with other email app',open_chat:'Opened a chat link',signup:'Signed up for updates',share_copy:'Copied the link',share_email:'Shared by email',share_more:'Shared (phone menu)',sticky_join:'Sticky Join button'};
+function eventTable(evs,limit){
+  limit=limit||200;const rows=evs.slice(0,limit);
+  return `<div class="scroll"><table><thead><tr><th>Time</th><th>What</th><th>Visitor</th><th>Came from</th><th>Chat</th></tr></thead><tbody>${rows.map(e=>`<tr><td>${dts(e[0])}<div class="ago">${ago(e[0])}</div></td><td>${esc(EVN[e[1]]||e[1])}</td><td><a href="#" data-d="vis:${esc(e[2])}">${esc(e[2]||'–')}</a></td><td>${esc(e[3]||'Direct')}</td><td>${esc(e[4])}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">Nothing yet</td></tr>'}</tbody></table></div>${evs.length>limit?`<p class="muted">Showing the latest ${limit} of ${evs.length}.</p>`:''}`;
+}
+function minis(arr){return `<div class="mini">${arr.map(a=>`<div><b>${fmt(a[1])}</b><span>${esc(a[0])}</span></div>`).join('')}</div>`;}
+function box(t,h){return `<section class="box"><h2>${t}</h2>${h}</section>`;}
+
+async function openDet(what,quiet){
+  OPEN=what;$('det').classList.add('on');document.body.style.overflow='hidden';
+  if(!quiet){$('detB').innerHTML='<div class="loading">Loading details…</div>';history.pushState({det:what},'');}
+  const T=(t)=>{$('detT').textContent=t;};
+  if(what==='live'){
+    T('On the website right now');
+    const w=WHO||[];
+    $('detB').innerHTML=minis([['on the site now',w.length],['longest visit',w.length?0:0],['came from Google',w.filter(x=>/google/.test(x.r)).length],['came from WhatsApp',w.filter(x=>/whatsapp|wa\.me/.test(x.r)).length]]).replace('<b>0</b><span>longest visit','<b>'+(w.length?dur(now()-Math.min(...w.map(x=>x.f))):'–')+'</b><span>longest visit')+
+      box('Who is on now',`<div class="scroll"><table><thead><tr><th>Visitor</th><th>On the site for</th><th>Last signal</th><th>Came from</th></tr></thead><tbody>${w.map(x=>`<tr class="tap" data-d="vis:${esc(x.v)}"><td>${esc(x.v)}</td><td>${dur(now()-x.f)}</td><td class="ago">${ago(x.l)}</td><td>${esc(x.r||'Direct')}</td></tr>`).join('')||'<tr><td colspan="4" class="muted">Nobody right now. This updates every 5 seconds.</td></tr>'}</tbody></table></div><p class="muted" style="font-size:13px">Each visitor is an anonymous code for one phone or computer. Tap one to see everything they did on the site.</p>`);
+    $('detAgo').textContent='live · every 5 sec';
+    return;
+  }
+  const d=await loadDet();if(OPEN!==what)return;
+  if(!d){$('detB').innerHTML='<div class="loading">Couldn\'t load the details. Check the internet and tap Back, then try again.</div>';return;}
+  prep();$('detAgo').textContent='details from '+ago(d.at);
+  const evs=d.events||[];
+  if(what.startsWith('chat:')){
+    const c=d.chats[+what.slice(5)];T(c.name);const ms=c.members;
+    const t=ms.filter(m=>dayKey(m.t)===dayKey(now())).length,w=ms.filter(m=>now()-m.t<=7*864e5).length,mo=ms.filter(m=>now()-m.t<=30*864e5).length;
+    const others={};ms.forEach(m=>{d.chats.forEach((o,i)=>{if(o!==c&&o._set.has(m.id))others[i]=(others[i]||0)+1;});});
+    $('detB').innerHTML=minis([['people in this chat',ms.length],['joined today',t],['joined in 7 days',w],['joined in 30 days',mo]])+
+      box('New members per day (30 days)',colChart(joinsPerDay(ms,30),'joined'))+
+      box('New members per hour (last 48 hours)',colChart(joinsPerHour(ms,48),'joined'))+
+      box('Also in your other chats',`<table><tbody>${d.chats.map((o,i)=>o===c?'':`<tr><td><span class="tag" style="background:${CC[i]}">${esc(o.name)}</span></td><td class="r">${fmt(others[i]||0)} of these people</td></tr>`).join('')}<tr><td>Only in this chat</td><td class="r">${fmt(ms.filter(m=>!d.chats.some(o=>o!==c&&o._set.has(m.id))).length)}</td></tr></tbody></table>`)+
+      box('Every member, newest first',memberTable(ms,true));
+  } else if(what==='people'){
+    T('People in your chats');
+    const all={};d.chats.forEach(c=>c.members.forEach(m=>{const a=all[m.id]||(all[m.id]={id:m.id,n:m.n,t:m.t,k:0});a.k++;if(m.t&&(!a.t||m.t<a.t))a.t=m.t;}));
+    const list=Object.values(all).sort((a,b)=>b.t-a.t);const by=[0,0,0,0,0];list.forEach(p=>by[Math.min(4,p.k)]++);
+    $('detB').innerHTML=minis([['different people',list.length],['in 1 chat',by[1]],['in 2 chats',by[2]],['in 3 or 4 chats',by[3]+by[4]]])+
+      box('First joined any chat, per day (30 days)',colChart(joinsPerDay(list,30),'new people'))+
+      box('Everyone, newest first',memberTable(list,true));
+  } else if(what==='visits'||what.startsWith('day:')){
+    let f=evs,title='Website visitors';
+    if(what.startsWith('day:')){const lab=what.slice(4);title='Website, '+lab;f=evs.filter(e=>new Date(e[0]).toLocaleDateString('en-US',{weekday:'short',day:'numeric'}).replace(',','')===lab||new Date(e[0]).toLocaleDateString('en-US',{weekday:'short'})+' '+new Date(e[0]).getDate()===lab);}
+    T(title);
+    const mins=[];const m0=Math.floor(now()/6e4);const mm=new Map((d.mins||[]).map(x=>[x[0],x]));for(let i=119;i>=0;i--){const k=m0-i;const x=mm.get(k);mins.push([new Date(k*6e4).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}),x?x[1]:0,x?x[2]:0]);}
+    const hrs=[];const h0=Math.floor(now()/36e5);const hm=new Map((d.hours||[]).map(x=>[x[0],x]));for(let i=47;i>=0;i--){const k=h0-i;const x=hm.get(k);hrs.push([new Date(k*36e5).toLocaleString('en-US',{weekday:'short',hour:'numeric'}),x?x[1]:0,x?x[2]:0]);}
+    const dys=(d.days||[]).map(x=>[new Date(x[0]+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}),x[1],x[2]]);
+    const views=f.filter(e=>e[1]==='view');
+    $('detB').innerHTML=minis([['page views here',views.length],['different visitors',new Set(views.map(e=>e[2])).size],['join clicks',f.filter(e=>/^join_/.test(e[1])).length],['chat links opened',f.filter(e=>e[1]==='open_chat').length]])+
+      (what==='visits'?box('Page views per minute (last 2 hours)',colChart(mins,'views'))+box('Page views per hour (last 48 hours)',colChart(hrs,'views'))+box('Page views per day',colChart(dys,'views')):'')+
+      box('Everything visitors did, newest first',eventFilter(f));
+  } else if(what.startsWith('ev:')){
+    const k=what.slice(3);T(EVN[k]||k);const f=evs.filter(e=>e[1]===k);
+    const per={};f.forEach(e=>{const c=e[4]||'–';per[c]=(per[c]||0)+1;});
+    $('detB').innerHTML=minis([['clicks (latest 500 events)',f.length],['different visitors',new Set(f.map(e=>e[2])).size],['today',f.filter(e=>dayKey(e[0])===dayKey(now())).length],['last hour',f.filter(e=>now()-e[0]<36e5).length]])+
+      box('By chat',`<table><tbody>${Object.keys(per).map(c=>`<tr><td>${esc(c)}</td><td class="r">${per[c]}</td></tr>`).join('')||'<tr><td class="muted">None</td></tr>'}</tbody></table>`)+box('Every click',eventTable(f,500));
+  } else if(what.startsWith('ref:')){
+    const k=what.slice(4);const key=/^Direct/.test(k)?'':k;T('Came from: '+k);const f=evs.filter(e=>e[3]===key);
+    $('detB').innerHTML=minis([['events',f.length],['different visitors',new Set(f.map(e=>e[2])).size],['page views',f.filter(e=>e[1]==='view').length],['join clicks',f.filter(e=>/^join_/.test(e[1])).length]])+box('Everything these visitors did',eventTable(f,500));
+  } else if(what==='curate'){
+    T('Curate Spot clicks');const f=evs.filter(e=>e[4]==='curate');
+    $('detB').innerHTML=minis([['join clicks',f.filter(e=>/^join_/.test(e[1])).length],['open chat clicks',f.filter(e=>e[1]==='open_chat').length],['different people',new Set(f.map(e=>e[2])).size],['today',f.filter(e=>dayKey(e[0])===dayKey(now())).length]])+box('Every Curate Spot click',eventTable(f,500));
+  } else if(what.startsWith('vis:')){
+    const v=what.slice(4);T('Visitor '+v);const f=evs.filter(e=>e[2]===v);const live=(WHO||[]).find(x=>x.v===v);
+    $('detB').innerHTML=minis([['things they did',f.length],['first seen',0],['joined a chat',f.filter(e=>/^join_/.test(e[1])).length?'Yes':'No'],['on the site now',live?'Yes':'No']]).replace('<b>0</b><span>first seen','<b style="font-size:16px">'+(f.length?dt(f[f.length-1][0]):'–')+'</b><span>first seen')+
+      box('What this visitor did, newest first',eventTable(f,500))+'<p class="muted" style="font-size:13px">A visitor is one phone or computer. We don\'t know their name unless they sign up or email to join.</p>';
+  } else if(what==='list'){
+    T('Updates list members');
+    $('detB').innerHTML=minis([['members',d.list.length],['',''],['',''],['','']]).replace(/<div><b><\/b><span><\/span><\/div>/g,'')+box('Everyone on updates@613groups.com',`<input class="find" placeholder="Search an email…" data-filter="ul"><table><tbody data-list="ul">${d.list.map(e=>`<tr data-q="${esc(e.toLowerCase())}"><td class="mail">${esc(e)}</td></tr>`).join('')}</tbody></table>`);
+  } else if(what==='signups'){
+    T('Sign-ups for updates');const su=d.signups;
+    $('detB').innerHTML=minis([['all sign-ups',su.length],['today',su.filter(x=>dayKey(x.t)===dayKey(now())).length],['7 days',su.filter(x=>now()-x.t<=7*864e5).length],['added OK',su.filter(x=>/added/.test(x.result)).length]])+
+      box('Every sign-up, newest first',`<input class="find" placeholder="Search a name or email…" data-filter="su"><div class="scroll"><table><thead><tr><th>When</th><th>Name</th><th>Email</th><th>Interested in</th><th>Result</th></tr></thead><tbody data-list="su">${su.map(x=>`<tr data-q="${esc((x.name+' '+x.email).toLowerCase())}"><td>${dt(x.t)}<div class="ago">${ago(x.t)}</div></td><td>${esc(x.name)}</td><td class="mail">${esc(x.email)}</td><td>${esc(x.chats)}</td><td>${esc(x.result)}</td></tr>`).join('')}</tbody></table></div>`);
+  } else if(what==='joins'){
+    T('Join emails (30 days)');const jn=d.joins;
+    $('detB').innerHTML=minis([['join emails (30 days)',jn.length],['today',jn.filter(x=>dayKey(x.t)===dayKey(now())).length],['7 days',jn.filter(x=>now()-x.t<=7*864e5).length],['unread',jn.filter(x=>x.unread).length]])+
+      box('Join emails per day',colChart(joinsPerDay(jn,30),'emails'))+
+      box('Every join email, newest first',`<input class="find" placeholder="Search a name, email or subject…" data-filter="jn"><div class="scroll"><table><thead><tr><th>When</th><th>From</th><th>Subject</th><th>Status</th></tr></thead><tbody data-list="jn">${jn.map(x=>`<tr data-q="${esc((x.from+' '+x.subj).toLowerCase())}"><td>${dt(x.t)}<div class="ago">${ago(x.t)}</div></td><td class="mail">${esc(x.from)}</td><td>${esc(x.subj)}</td><td>${x.unread?'<b>Unread</b>':'Read'}${x.n>1?' · '+x.n+' messages':''}</td></tr>`).join('')}</tbody></table></div>`);
+  }
+}
+let EVF='all';
+function eventFilter(f){
+  const kinds=['all',...new Set(f.map(e=>e[1]))];
+  window.__evf=f;
+  return `<div class="chips">${kinds.map(k=>`<button type="button" class="chip${k===EVF?' on':''}" data-evf="${esc(k)}">${esc(k==='all'?'Everything':(EVN[k]||k))}</button>`).join('')}</div><div id="evft">${eventTable(EVF==='all'?f:f.filter(e=>e[1]===EVF),500)}</div>`;
+}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-evf]');if(!c)return;EVF=c.dataset.evf;document.querySelectorAll('[data-evf]').forEach(x=>x.classList.toggle('on',x===c));const f=window.__evf||[];$('evft').innerHTML=eventTable(EVF==='all'?f:f.filter(x=>x[1]===EVF),500);});
+
+function closeDet(){OPEN='';$('det').classList.remove('on');document.body.style.overflow='';}
+$('detBack').addEventListener('click',()=>history.back());
+addEventListener('popstate',e=>{if(e.state&&e.state.det)openDet(e.state.det,true);else closeDet();});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-d]');if(!t||e.target.closest('[data-evf]'))return;e.preventDefault();EVF='all';openDet(t.dataset.d);});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.tap[tabindex]')){e.preventDefault();openDet(e.target.dataset.d);}if(e.key==='Escape'&&OPEN)history.back();});
 
 async function tick(){
   if(busy||!KEY)return;busy=true;
@@ -173,7 +357,7 @@ async function tick(){
     const j=await r.json();
     if(j.error==='key'||j.error==='locked'){clearInterval(timer);try{localStorage.removeItem('adminKey');}catch(_){}showLock(true,j.error==='locked'?'Too many wrong tries. Locked for up to an hour.':'Wrong password.');return;}
     $('lockView').hidden=true;$('app').hidden=false;$('lockBtn').hidden=false;
-    render(j);last=Date.now();$('err').style.display='none';$('dot').classList.remove('off');
+    render(j);last=Date.now();if(!DET)loadDet();$('err').style.display='none';$('dot').classList.remove('off');
   }catch(e){$('err').style.display='block';$('dot').classList.add('off');}
   finally{busy=false;}
 }
