@@ -73,10 +73,10 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 
 <div class="wrap" id="lockView" hidden>
   <div class="lock">
-    <h2 style="margin:0 0 4px">Admin key</h2>
-    <p class="muted" style="margin:0">Paste your private admin key, or open your admin link once on this device.</p>
-    <form id="keyForm"><input id="keyIn" autocomplete="off" placeholder="Admin key" aria-label="Admin key"><button class="btn dark" type="submit">Open</button></form>
-    <p class="muted" id="keyErr" style="color:#c0392b" hidden>That key didn't work.</p>
+    <h2 style="margin:0 0 4px">Password</h2>
+    <p class="muted" style="margin:0">Enter your admin password. This device will remember it.</p>
+    <form id="keyForm"><input id="keyIn" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Password" aria-label="Password"><button class="btn dark" type="submit">Open</button></form>
+    <p class="muted" id="keyErr" style="color:#c0392b" hidden>Wrong password.</p>
   </div>
 </div>
 
@@ -132,7 +132,7 @@ try{localStorage.setItem('notrack','1');}catch(_){}
 let KEY='';
 try{const m=location.hash.match(/k=([A-Za-z0-9]+)/);if(m){localStorage.setItem('adminKey',m[1]);history.replaceState(null,'',location.pathname);}KEY=localStorage.getItem('adminKey')||'';}catch(_){}
 
-function showLock(bad){$('app').hidden=true;$('lockBtn').hidden=true;$('lockView').hidden=false;$('keyErr').hidden=!bad;}
+function showLock(bad,msg){$('app').hidden=true;$('lockBtn').hidden=true;$('lockView').hidden=false;$('keyErr').hidden=!bad;if(msg)$('keyErr').textContent=msg;$('keyIn').value='';}
 $('keyForm').addEventListener('submit',e=>{e.preventDefault();KEY=$('keyIn').value.trim();try{localStorage.setItem('adminKey',KEY);}catch(_){}start();});
 $('lockBtn').addEventListener('click',()=>{try{localStorage.removeItem('adminKey');}catch(_){}KEY='';clearInterval(timer);showLock(false);});
 
@@ -171,7 +171,7 @@ async function tick(){
   try{
     const r=await fetch(API+'?admin='+encodeURIComponent(KEY)+'&t='+Date.now(),{credentials:'omit',cache:'no-store'});
     const j=await r.json();
-    if(j.error==='key'){clearInterval(timer);try{localStorage.removeItem('adminKey');}catch(_){}showLock(true);return;}
+    if(j.error==='key'||j.error==='locked'){clearInterval(timer);try{localStorage.removeItem('adminKey');}catch(_){}showLock(true,j.error==='locked'?'Too many wrong tries. Locked for up to an hour.':'Wrong password.');return;}
     $('lockView').hidden=true;$('app').hidden=false;$('lockBtn').hidden=false;
     render(j);last=Date.now();$('err').style.display='none';$('dot').classList.remove('off');
   }catch(e){$('err').style.display='block';$('dot').classList.add('off');}
