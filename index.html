@@ -606,6 +606,10 @@ $('gm').addEventListener('click',()=>{if(sel.size)track('join_gmail',{chats:[...
 $('mt').addEventListener('click',()=>{if(sel.size)track('join_email',{chats:[...sel].join(' ')});});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="https://chat.google.com"]');if(!a)return;const h=a.getAttribute('href');const g=G.find(x=>h.includes(x.room));track('open_chat',{chats:h.includes(PARTNER.room)?'curate':(g?g.id:'')});});
 track('view');
+/* live visitors: ping every 30s while the page is open and on screen */
+(function(){if(!LIVE||ME)return;const beat=bye=>{try{const p=new URLSearchParams({ev:'live',vid:VID});if(bye)p.set('bye','1');navigator.sendBeacon(SIGNUP,p);}catch(_){}};
+const vis=()=>document.visibilityState==='visible';if(vis())beat();setInterval(()=>{if(vis())beat();},30000);
+document.addEventListener('visibilitychange',()=>beat(!vis()));addEventListener('pagehide',()=>beat(true));})();
 $('gf').addEventListener('click',()=>track('join_email',{chats:'form'}));
 if(ME){const n=document.createElement('div');n.textContent=w('notme');n.style.cssText='position:fixed;left:12px;bottom:12px;background:#17130d;color:#fff;font:13px Rubik,sans-serif;padding:6px 10px;border-radius:8px;opacity:.85;z-index:9';document.body.appendChild(n);setTimeout(()=>n.remove(),4000);}
 if(location.hash){try{const t=document.querySelector(location.hash);if(t)requestAnimationFrame(()=>t.scrollIntoView());}catch(_){}}
