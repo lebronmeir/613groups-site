@@ -220,6 +220,16 @@ footer .logo{color:#f6efe1;margin:0}
 
 .stick{display:none}
 @media(max-width:760px){.stick{display:flex;position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:20;min-height:52px;font-size:17px;border:2px solid #17130d;box-shadow:4px 4px 0 #17130d;transform:translateY(140%);transition:transform .25s ease}.stick.on{transform:none}footer{padding-bottom:90px}}
+
+.tap1{background:#eef2ff;border:2px solid #2546d8;border-radius:14px;padding:14px;margin:0 0 16px}
+.tap1h{font-weight:800;margin:0 0 10px;font-size:17px}
+.gbtn{min-height:44px;margin:0 0 2px}
+.or{display:flex;align-items:center;gap:10px;color:#5a5246;font-size:14px;margin:10px 0}.or::before,.or::after{content:'';flex:1;height:1px;background:#c9c0ae}
+.jrow{display:flex;gap:8px}.jrow input{flex:1;min-width:0;font:16px Rubik,sans-serif;padding:11px 12px;border:2px solid #17130d;border-radius:12px;background:#fff;color:#17130d}
+.jrow .btn{flex:none}.or[hidden],.gbtn[hidden]{display:none}
+.jmsg{margin:8px 0 0;font-weight:600;font-size:15px;min-height:0}.jmsg:empty{display:none}.jmsg.ok{color:#1f7a45}.jmsg.bad{color:#b3261e}.jmsg a{color:#2546d8;font-weight:700}
+.jnote{margin:8px 0 0 !important}
+.alth{font-weight:700;margin:0 0 8px;font-size:15px}
 </style>
 </head>
 <body>
@@ -240,8 +250,17 @@ footer .logo{color:#f6efe1;margin:0}
     <p class="count" id="cnt" hidden><span class="dot"></span><span id="cntTxt"></span></p>
     <form class="slip" id="join" autocomplete="off">
       <h2 data-t="pick">Pick your chats</h2>
-      <p class="s" data-t="pick_s">We'll set up the email for you. Send it from the Google account you want to use.</p>
+      <p class="s" data-t="pick_s">Tick the chats you want, then join with Google or your email.</p>
       <div class="picks" id="picks"></div>
+      <div class="tap1" id="tap1">
+        <p class="tap1h" data-t="j1">Join in one tap</p>
+        <div id="gbtn" class="gbtn" hidden></div>
+        <p class="or" id="gor" hidden><span data-t="jor">or</span></p>
+        <div class="jrow"><input id="jEmail" type="email" inputmode="email" autocomplete="email" dir="ltr" placeholder="you@gmail.com" aria-label="Your email"><button type="button" class="btn blue" id="jGo" data-t="jgo">Join</button></div>
+        <p class="jmsg" id="jMsg" aria-live="polite"></p>
+        <p class="note jnote" data-t="jnote">Use the Google account you'll open the chats with. With email, we'll send you a link to confirm.</p>
+      </div>
+      <p class="alth" data-t="alt">Or send us the email yourself:</p>
       <div class="out" aria-live="polite">
         <div><span class="k" data-t="to">To</span><code id="oTo" dir="ltr">admin@613groups.com</code><button type="button" class="copy" data-c="to" data-t="copy">Copy</button></div>
         <div><span class="k" data-t="subj">Subject</span><code id="oSub" dir="ltr"></code><button type="button" class="copy" data-c="sub" data-t="copy2">Copy</button></div>
@@ -352,7 +371,7 @@ footer .logo{color:#f6efe1;margin:0}
 
 <footer class="band"><div class="wrap">
   <a class="logo" href="#top" aria-label="613 Groups"><svg class="mark" viewBox="0 0 60 55" aria-hidden="true"><path d="M8 4h22a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H16l-7 5v-5H8a6 6 0 0 1-6-6V10a6 6 0 0 1 6-6z" fill="#2546d8"/><path d="M28 14h22a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6h-1v5l-7-5H28a6 6 0 0 1-6-6V20a6 6 0 0 1 6-6z" fill="#d9480f" stroke="#ffc93c" stroke-width="2"/><path d="M14 26h22a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H22l-7 5v-5h-1a6 6 0 0 1-6-6V32a6 6 0 0 1 6-6z" fill="#17130d" stroke="#ffc93c" stroke-width="2"/><circle cx="19" cy="37" r="2" fill="#ffc93c"/><circle cx="25" cy="37" r="2" fill="#ffc93c"/><circle cx="31" cy="37" r="2" fill="#ffc93c"/></svg><span>Groups</span></a>
-  <p style="margin:0"><span data-t="ab_q2">Questions? Email</span> <a href="mailto:admin@613groups.com" dir="ltr">admin@613groups.com</a></p>
+  <p style="margin:0"><span data-t="ab_q2">Questions? Email</span> <a href="mailto:admin@613groups.com" dir="ltr">admin@613groups.com</a> · <a href="/privacy/" data-t="f_priv">Privacy</a></p>
   <a class="btn" style="background:var(--gold);color:#17130d;border-color:var(--gold)" href="#join" data-t="f_join">Join a chat</a>
 </div></footer>
 <a class="btn blue stick" id="stick" href="#join" data-t="n_join" aria-hidden="true" tabindex="-1">Join now</a>
@@ -463,6 +482,10 @@ const W={
   sending:'שולח…',ok:'תודה! נרשמתם. העדכונים יגיעו מ-updates@613groups.com.',err:'זה לא עבר. נסו שוב, או כתבו אל admin@613groups.com.',
   shSub:'הצטרפו לקבוצות של 613 Groups',shTxt:'הצטרפו לקבוצות של 613 Groups: Yid status, צום פינטל ושטריימל, בחינם ב-Google Chat. ',today:'היום',see:'ראו דוגמה',pTag:'קבוצה שותפה',pDesc:'קבוצה שותפה שמנהלת Curate Spot (curatespot.com). מצטרפים דרך המייל שלהם, בנפרד מהקבוצות שלנו.',pEmail:'מייל',pNote:'תקבלו תשובה עם הקישור לקבוצה. פתחו אותו באותו חשבון Google.',notme:'הביקורים שלכם במכשיר הזה לא נספרים.'}
 };
+
+Object.assign(W.en,{j_pick:'Tick at least one chat first.',j_sent:'Check your email ({e}) and tap the link to join. Look in Spam too.',j_again:'We already sent a link to {e}. Check your inbox and Spam.',j_busy:'Lots of people are joining right now. Please try again in a few minutes.',j_in:'You\u2019re in, {e}! \uD83C\uDF89 Tap a chat to open it:',j_sign:'Google sign-in didn\u2019t work. Please try again, or use your email.',j_cant:'We couldn\u2019t add you. Please email admin@613groups.com.'});
+Object.assign(W.yi,{j_pick:'קלייבט קודם אויס כאטש איין גרופע.',j_sent:'קוקט אין אייער אימעיל ({e}) און דריקט אויפן לינק צו דזשוינען. קוקט אויך אין Spam.',j_again:'מיר האבן שוין געשיקט א לינק צו {e}. קוקט אין אינבאקס און Spam.',j_busy:'אסאך מענטשן דזשוינען יעצט. פרובירט נאכאמאל אין א פאר מינוט.',j_in:'איר זענט דערין, {e}! \uD83C\uDF89 דריקט אויף א גרופע צו עפענען:',j_sign:'Google איינשרייבן האט נישט געארבעט. פרובירט נאכאמאל, אדער נוצט אייער אימעיל.',j_cant:'מיר האבן אייך נישט געקענט צולייגן. שרייבט צו admin@613groups.com.'});
+Object.assign(W.he,{j_pick:'בחרו קודם לפחות קבוצה אחת.',j_sent:'בדקו את המייל ({e}) ולחצו על הקישור כדי להצטרף. בדקו גם בספאם.',j_again:'כבר שלחנו קישור ל-{e}. בדקו בתיבת הדואר ובספאם.',j_busy:'הרבה אנשים מצטרפים עכשיו. נסו שוב בעוד כמה דקות.',j_in:'הצטרפתם, {e}! \uD83C\uDF89 לחצו על קבוצה כדי לפתוח:',j_sign:'ההתחברות עם Google לא הצליחה. נסו שוב, או השתמשו במייל.',j_cant:'לא הצלחנו לצרף אתכם. כתבו אל admin@613groups.com.'});
 let L='en';
 const w=k=>(W[L]&&W[L][k])||W.en[k];
 const pick=o=>o[L]||o.en;
@@ -586,6 +609,9 @@ const showCount=()=>{
 try{const c=JSON.parse(localStorage.getItem('counts')||'null');if(c&&c.total)COUNTS=c;}catch(_){}
 fetch(SIGNUP+'?stats=1').then(r=>r.json()).then(c=>{if(c&&c.total){COUNTS=c;try{localStorage.setItem('counts',JSON.stringify(c));}catch(_){}showCount();}}).catch(()=>{});
 
+
+Object.assign(T.yi,{f_priv:'פריוואטקייט',pick_s:'קלייבט אויס די גרופעס, דערנאך דזשוינט מיט Google אדער מיט אייער אימעיל.',j1:'דזשוינט מיט איין קליק',jor:'אדער',jgo:'דזשוינט',jnote:'נוצט דעם Google אקאונט מיט וועלכן איר וועט עפענען די גרופעס. מיט אימעיל, וועלן מיר אייך שיקן א לינק צו באשטעטיגן.',alt:'אדער שיקט אונז אליינס דעם אימעיל:'});
+Object.assign(T.he,{f_priv:'פרטיות',pick_s:'בחרו קבוצות, ואז הצטרפו עם Google או עם המייל שלכם.',j1:'הצטרפות בלחיצה אחת',jor:'או',jgo:'הצטרפות',jnote:'השתמשו בחשבון ה-Google שבו תפתחו את הקבוצות. במייל, נשלח לכם קישור לאישור.',alt:'או שלחו לנו את המייל בעצמכם:'});
 /* ---------- language ---------- */
 const nodes=[...document.querySelectorAll('[data-t]')];
 for(const el of nodes)T.en[el.dataset.t]=el.innerHTML;
@@ -618,6 +644,43 @@ if(location.hash){try{const t=document.querySelector(location.hash);if(t)request
 (function(){const b=$('stick'),j=$('join');if(!b||!j||!('IntersectionObserver' in window))return;let seen=true;
 new IntersectionObserver(es=>{seen=es[0].isIntersecting||es[0].boundingClientRect.top>0;const on=!seen;b.classList.toggle('on',on);b.setAttribute('aria-hidden',on?'false':'true');b.tabIndex=on?0:-1;}).observe(j);
 b.addEventListener('click',e=>{e.preventDefault();track('sticky_join');j.scrollIntoView({behavior:'smooth',block:'center'});});})();
+
+/* ---------- join in one tap (Google sign-in or email link) ---------- */
+const JOIN_API='https://script.google.com/macros/s/AKfycbydGew0azpsZj2ODLPkwmNiM3B4gnBL323mMZw6J5ooknSafZ3shki0lgGiC04LGRdCtg/exec';
+const GCLIENT='561777238436-5t6p8bt9t1fa7srge6ohd45nvokl818s.apps.googleusercontent.com';
+const jMsg=(t,cls)=>{const m=$('jMsg');m.className='jmsg '+(cls||'');m.innerHTML=t;};
+const jMail=e=>'<bdi dir="ltr">'+esc(e)+'</bdi>';
+const jChats=()=>[...sel].join(' ');
+const jPost=async d=>{const r=await fetch(JOIN_API,{method:'POST',body:new URLSearchParams(d)});return r.json();};
+$('jGo').addEventListener('click',async()=>{
+  if(!sel.size){jMsg(w('j_pick'),'bad');return;}
+  const e=$('jEmail').value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){jMsg(w('bad'),'bad');$('jEmail').focus();return;}
+  $('jGo').disabled=true;jMsg(w('sending'));
+  try{const r=await jPost({mode:'email',email:e,chats:jChats()});
+    if(r.ok){jMsg(w(r.again?'j_again':'j_sent').replace('{e}',jMail(e)),'ok');track('join_site',{chats:jChats()});}
+    else jMsg(w(r.msg==='pick'?'j_pick':r.msg==='email'?'bad':r.msg==='busy'?'j_busy':'err'),'bad');
+  }catch(_){jMsg(w('err'),'bad');}
+  $('jGo').disabled=false;
+});
+$('jEmail').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('jGo').click();}});
+async function gCred(resp){
+  if(!sel.size){jMsg(w('j_pick'),'bad');return;}
+  jMsg(w('sending'));
+  try{const r=await jPost({mode:'google',cred:resp.credential,chats:jChats()});
+    if(!r.ok){jMsg(w(r.msg==='pick'?'j_pick':r.msg==='signin'?'j_sign':'err'),'bad');return;}
+    const links=(r.res||[]).filter(x=>x.link).map(x=>`<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.name)}</a>`);
+    if(!links.length){jMsg(w('j_cant'),'bad');return;}
+    jMsg(w('j_in').replace('{e}',jMail(r.email))+'<br>'+links.join(' · '),'ok');track('join_site',{chats:jChats()});
+  }catch(_){jMsg(w('err'),'bad');}
+}
+function gInit(){
+  if(!GCLIENT||!window.google||!google.accounts||!google.accounts.id)return;
+  $('gbtn').hidden=false;$('gor').hidden=false;
+  google.accounts.id.initialize({client_id:GCLIENT,callback:gCred,auto_select:false,cancel_on_tap_outside:true});
+  google.accounts.id.renderButton($('gbtn'),{theme:'filled_blue',size:'large',text:'continue_with',shape:'pill',logo_alignment:'left',width:Math.max(200,Math.min(400,$('gbtn').clientWidth||300))});
+}
+window.gInit=gInit;if(window.google&&window.google.accounts)gInit();
 /* the phone picture */
 const bubble=(y,w,h,fill,inner,cls,nm,t)=>`<g class="${cls||''}">${nm?`<text x="120" y="${y-5}" font-family="Rubik" font-weight="600" font-size="10.5" fill="#17130d">${nm}<tspan fill="#8a8170" font-weight="400"> ${t}</tspan></text>`:''}<rect x="118" y="${y}" width="${w}" height="${h}" rx="14" fill="${fill}"/>${inner}</g>`;
 const react=(x,y,e,n)=>`<g><rect x="${x}" y="${y}" width="40" height="20" rx="10" fill="#fff" stroke="#e3dccd"/><text x="${x+9}" y="${y+14}" font-size="11">${e}</text><text x="${x+25}" y="${y+14}" font-family="Rubik" font-size="10.5" fill="#17130d">${n}</text></g>`;
@@ -646,5 +709,6 @@ ${av(352,'#17130d')}${bubble(352,170,80,'#fff','<rect x="128" y="362" width="150
 
 }
 </script>
+<script src="https://accounts.google.com/gsi/client" async defer onload="gInit()"></script>
 </body>
 </html>
