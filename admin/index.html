@@ -98,6 +98,7 @@ tr.tap td{cursor:pointer}tr.tap:hover td{background:#fbf6e8}
 .ago{color:var(--soft);font-size:12.5px;white-space:nowrap}
 .loading{padding:40px 0;text-align:center;color:var(--soft)}
 @media(max-width:900px){.chat4{grid-template-columns:repeat(2,minmax(0,1fr))}.mini{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tapbox{cursor:pointer}.tapbox:hover{border-color:var(--blue)}
 </style>
 </head>
 <body>
@@ -129,6 +130,8 @@ tr.tap td{cursor:pointer}tr.tap:hover td{background:#fbf6e8}
   </section>
 
   <section class="chat4" id="chat4"></section>
+
+  <section class="box tapbox" data-d="sitejoins" tabindex="0"><h2>Joined on the website <span style="font-size:13px;font-weight:500;color:var(--blue)">see everyone ›</span></h2><div class="mini" id="sjMini" style="margin:0"></div><p class="muted" style="margin:8px 0 0;font-size:13.5px" id="sjLast"></p></section>
 
   <section class="box"><h2>Google Forms <a href="#" data-d="form:all" style="font-size:13px;font-weight:500">all responses ›</a></h2><div class="scroll"><table><thead><tr><th>Form</th><th class="r">Today</th><th class="r">7 days</th><th class="r">All time</th><th>Last response</th></tr></thead><tbody id="forms"></tbody></table></div></section>
 
@@ -188,7 +191,7 @@ function setText(id,v){const el=$(id);if(el.textContent!==String(v))el.textConte
 function render(j){
   const n=j.live;
   if(lastLive!==null&&n!==lastLive){$('liveN').classList.add('bump');setTimeout(()=>$('liveN').classList.remove('bump'),250);}
-  lastLive=n;setText('liveN',n);drawForms(j.forms||[]);WHO=j.who||[];if(OPEN==='live')openDet('live',true);drawChat4();
+  lastLive=n;setText('liveN',n);drawForms(j.forms||[]);drawSJ(j.sjSum);WHO=j.who||[];if(OPEN==='live')openDet('live',true);drawChat4();
   const d=j.d||{};
   if(d.updated===lastUpd)return; // big numbers unchanged
   lastUpd=d.updated;
@@ -235,7 +238,7 @@ function drawChat4(){
 async function loadDet(force){
   if(DET&&!force&&now()-DETAT<60000)return DET;
   if(DETWAIT)return DETWAIT;
-  DETWAIT=(async()=>{try{const r=await fetch(API+'?admin='+encodeURIComponent(KEY)+'&detail=1&t='+now(),{credentials:'omit',cache:'no-store'});const j=await r.json();if(j.det){DET=j.det;DET.forms=(j.forms&&j.forms.forms)||[];DET.formsAt=j.forms&&j.forms.at;DETAT=now();if(j.live)WHO=j.live;drawChat4();}}catch(_){}finally{DETWAIT=null;}return DET;})();
+  DETWAIT=(async()=>{try{const r=await fetch(API+'?admin='+encodeURIComponent(KEY)+'&detail=1&t='+now(),{credentials:'omit',cache:'no-store'});const j=await r.json();if(j.det){DET=j.det;DET.sj=j.sj||[];DET.forms=(j.forms&&j.forms.forms)||[];DET.formsAt=j.forms&&j.forms.at;DETAT=now();if(j.live)WHO=j.live;drawChat4();}}catch(_){}finally{DETWAIT=null;}return DET;})();
   return DETWAIT;
 }
 
@@ -266,6 +269,14 @@ function eventTable(evs,limit){
 function minis(arr){return `<div class="mini">${arr.map(a=>`<div><b>${fmt(a[1])}</b><span>${esc(a[0])}</span></div>`).join('')}</div>`;}
 function box(t,h){return `<section class="box"><h2>${t}</h2>${h}</section>`;}
 
+
+
+let SJSIG='';
+function drawSJ(x){
+  if(!x)return;const sig=JSON.stringify(x);if(sig===SJSIG)return;SJSIG=sig;
+  $('sjMini').innerHTML=[['today',x.today],['7 days',x.d7],['all time',x.total],['with Google / typed email',fmt(x.google)+' / '+fmt(x.typed)]].map(a=>`<div><b>${typeof a[1]==='number'?fmt(a[1]):esc(a[1])}</b><span>${esc(a[0])}</span></div>`).join('');
+  $('sjLast').innerHTML=x.last?`Last: <b>${esc(x.lastEmail)}</b> · ${ago(x.last)}`:'Nobody yet.';
+}
 
 let FSIG='';
 function drawForms(fs){
@@ -346,6 +357,13 @@ async function openDet(what,quiet){
     const v=what.slice(4);T('Visitor '+v);const f=evs.filter(e=>e[2]===v);const live=(WHO||[]).find(x=>x.v===v);
     $('detB').innerHTML=minis([['things they did',f.length],['first seen',0],['joined a chat',f.filter(e=>/^join_/.test(e[1])).length?'Yes':'No'],['on the site now',live?'Yes':'No']]).replace('<b>0</b><span>first seen','<b style="font-size:16px">'+(f.length?dt(f[f.length-1][0]):'–')+'</b><span>first seen')+
       box('What this visitor did, newest first',eventTable(f,500))+'<p class="muted" style="font-size:13px">A visitor is one phone or computer. We don\'t know their name unless they sign up or email to join.</p>';
+  } else if(what==='sitejoins'){
+    T('Joined on the website');const rows=(d.sj||[]).filter(r=>r.how!=='Email (link sent)');
+    const tm=rows.map(r=>({t:r.t}));
+    $('detB').innerHTML=minis([['joins',rows.length],['different emails',new Set(rows.map(r=>r.e)).size],['with Google sign-in',rows.filter(r=>/google/i.test(r.how)).length],['typed email',rows.filter(r=>/typed|confirmed/i.test(r.how)).length]])+
+      box('Joins per day (30 days)',colChart(joinsPerDay(tm,30),'joins'))+
+      box('Joins per hour (last 48 hours)',colChart(joinsPerHour(tm,48),'joins'))+
+      box('Everyone who joined on the website, newest first',`<p class="muted" style="font-size:13px;margin-top:-4px">"Google sign-in" means Google confirmed it's really their account. "Email (typed)" means someone typed the email, so it could be anyone.</p><input class="find" placeholder="Search an email or chat…" data-filter="sjl"><div class="scroll"><table><thead><tr><th>When</th><th>Email</th><th>How</th><th>Chats</th><th>Result</th></tr></thead><tbody data-list="sjl">${rows.map(r=>`<tr data-q="${esc((r.e+' '+r.chats+' '+r.how).toLowerCase())}"><td>${dts(r.t)}<div class="ago">${ago(r.t)}</div></td><td class="mail">${esc(r.e)}</td><td>${/google/i.test(r.how)?'<span class="tag" style="background:#1f9d5c">Google ✓</span>':esc(r.how)}</td><td>${esc(r.chats)}</td><td style="font-size:13px">${esc(r.res)}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">Nobody yet</td></tr>'}</tbody></table></div>`);
   } else if(what.startsWith('form:')){
     const fs=d.forms||[];const k=what.slice(5);
     if(k==='all'){T('All Google Form responses');const list=[];fs.forEach(f=>(f.rows||[]).forEach(r=>list.push({f:f.name,r})));list.sort((a,b)=>b.r.t-a.r.t);$('detB').innerHTML=formDetail(list,'all')+box('Your forms',`<table><tbody>${fs.map((f,i)=>`<tr class="tap" data-d="form:${i}"><td>${esc(f.name)}</td><td class="r">${fmt(f.total)} responses</td></tr>`).join('')}</tbody></table>`);}
