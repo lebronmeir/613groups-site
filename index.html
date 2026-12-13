@@ -230,6 +230,7 @@ footer .logo{color:#f6efe1;margin:0}
 .jmsg{margin:8px 0 0;font-weight:600;font-size:15px;min-height:0}.jmsg:empty{display:none}.jmsg.ok{color:#1f7a45}.jmsg.bad{color:#b3261e}.jmsg a{color:#2546d8;font-weight:700}
 .jnote{margin:8px 0 0 !important}
 .alth{font-weight:700;margin:0 0 8px;font-size:15px}
+[hidden]{display:none !important}
 </style>
 </head>
 <body>
@@ -260,6 +261,7 @@ footer .logo{color:#f6efe1;margin:0}
         <p class="jmsg" id="jMsg" aria-live="polite"></p>
         <p class="note jnote" data-t="jnote">Use the email of the Google account you'll open the chats with. We'll also email you the chat links.</p>
       </div>
+      <div id="oldjoin" hidden>
       <p class="alth" data-t="alt">Or send us the email yourself:</p>
       <div class="out" aria-live="polite">
         <div><span class="k" data-t="to">To</span><code id="oTo" dir="ltr">admin@613groups.com</code><button type="button" class="copy" data-c="to" data-t="copy">Copy</button></div>
@@ -270,9 +272,11 @@ footer .logo{color:#f6efe1;margin:0}
         <a class="btn alt" id="mt" href="#" data-t="mt">Other email app</a>
       </div>
       <p class="orform"><span data-t="orq">Prefer a form?</span> <a id="gf" href="https://forms.gle/YDg3uH2tZBg6RA6N9" data-t="gf">Sign up with our Google Form</a></p>
-      <p class="orform partnerline"><span data-t="pl_q">Also: the Curate Spot chat</span> · <a id="pl-join" data-partner="gm" href="#" data-t="pl_join">Join by email</a> · <a href="https://chat.google.com/room/AAQA_iwlxpM" data-t="pl_open">Open chat</a></p>
+      
       <p class="warn" id="warn" data-t="warn">Pick at least one chat first.</p>
       <p class="note" data-t="note">Can't open the buttons? Just send an email to the address above with that subject.</p>
+      </div>
+      <p class="orform partnerline"><span data-t="pl_q">Also: the Curate Spot chat</span> · <a id="pl-join" data-partner="gm" href="#" data-t="pl_join">Join by email</a> · <a href="https://chat.google.com/room/AAQA_iwlxpM" data-t="pl_open">Open chat</a></p>
     </form>
   </div>
   <div class="fig" aria-hidden="true" dir="ltr"><svg id="art" viewBox="0 0 420 520" preserveAspectRatio="xMidYMid meet"></svg></div>
@@ -290,18 +294,18 @@ footer .logo{color:#f6efe1;margin:0}
   <h2 class="t" data-t="how_t">How to join, step by step</h2>
   <p class="sub" data-t="how_sub">All you need is a Google account (any Gmail address works).</p>
   <ol class="steps">
-    <li><span class="n">1</span><h3 data-t="s1h">Use a Google account</h3><p data-t="s1p">Any Gmail address works. Use the same one for every step below.</p></li>
-    <li><span class="n">2</span><h3 data-t="s2h">Send one email</h3><p data-t="s2p">Email <b>admin@613groups.com</b> with the chats you want in the subject, like <b>join pintel</b>.</p></li>
-    <li><span class="n">3</span><h3 data-t="s3h">Wait for the reply</h3><p data-t="s3p">You'll get an email back saying <b>"You're in!"</b> with links to your chats, usually soon after.</p></li>
+    <li><span class="n">1</span><h3 data-t="s1h">Pick your chats</h3><p data-t="s1p">Tick the chats you want at the top of the page.</p></li>
+    <li><span class="n">2</span><h3 data-t="s2h">Tap Continue with Google</h3><p data-t="s2p">Or type your Gmail address and tap <b>Join</b>. Use the same Google account you'll open the chats with.</p></li>
+    <li><span class="n">3</span><h3 data-t="s3h">You're in!</h3><p data-t="s3p">You're added right away. Links to your chats show on the screen, and we email them to you too.</p></li>
     <li><span class="n">4</span><h3 data-t="s4h">Open Google Chat</h3><p data-t="s4p">Tap a link, or open the <b>Chat</b> tab in the Gmail app, or go to chat.google.com. Your chats are there.</p></li>
   </ol>
-  <div class="mail">
+  <div class="mail" hidden>
     <div><span class="k" data-t="m_to">Email to</span><code dir="ltr">admin@613groups.com</code></div>
     <div><span class="k" data-t="subj2">Subject</span><code dir="ltr">join yid status</code></div>
     <div><span class="k" data-t="or1">or</span><code dir="ltr">join pintel</code></div>
     <div><span class="k" data-t="or2">or</span><code dir="ltr">join shtreimel</code></div>
   </div>
-  <p class="sub" style="margin:18px 0 0"><span data-t="hf1">Don't want to send an email?</span> <a href="https://forms.gle/YDg3uH2tZBg6RA6N9" data-t="hf2">Fill out our Google Form</a> <span data-t="hf3">instead and we'll add you.</span></p>
+  <p class="sub" hidden style="margin:18px 0 0"><span data-t="hf1">Don't want to send an email?</span> <a href="https://forms.gle/YDg3uH2tZBg6RA6N9" data-t="hf2">Fill out our Google Form</a> <span data-t="hf3">instead and we'll add you.</span></p>
 </div></section>
 
 <section class="band" id="help"><div class="wrap">
@@ -516,7 +520,7 @@ const memTxt=id=>COUNTS&&COUNTS[id]?`${COUNTS[id].toLocaleString('en-US')} ${w('
 
 const drawLists=()=>{
   $('picks').innerHTML=G.map(g=>`<label class="pick" for="p-${g.id}"><input type="checkbox" id="p-${g.id}" data-id="${g.id}"${sel.has(g.id)?' checked':''}><span><b>${esc(pick(g.nm))}</b><small>${esc(pick(g.tag))}</small></span></label>`).join('');
-  $('gl').innerHTML=G.map(g=>`<article class="g">${icon(g)}<h3>${esc(pick(g.nm))}</h3><p class="mem">${esc(memTxt(g.id))}</p><p>${esc(pick(g.desc))}</p><ul>${pick(g.pts).map(p=>`<li>${esc(p)}</li>`).join('')}</ul><p class="kw">${esc(w('kw'))} <b dir="ltr">join ${esc(g.key)}</b></p><div class="row"><a class="btn" href="#join" data-only="${g.id}">${esc(w('only'))}</a><a class="btn alt" href="https://chat.google.com/room/${esc(g.room)}">${esc(w('open'))}</a></div><p class="kw">${esc(w('openNote'))}</p></article>`).join('');
+  $('gl').innerHTML=G.map(g=>`<article class="g">${icon(g)}<h3>${esc(pick(g.nm))}</h3><p class="mem">${esc(memTxt(g.id))}</p><p>${esc(pick(g.desc))}</p><ul>${pick(g.pts).map(p=>`<li>${esc(p)}</li>`).join('')}</ul><div class="row"><a class="btn" href="#join" data-only="${g.id}">${esc(w('only'))}</a><a class="btn alt" href="https://chat.google.com/room/${esc(g.room)}">${esc(w('open'))}</a></div><p class="kw">${esc(w('openNote'))}</p></article>`).join('');
   $('gl').insertAdjacentHTML('beforeend',partnerCard());
 };
 
@@ -612,6 +616,8 @@ fetch(SIGNUP+'?stats=1').then(r=>r.json()).then(c=>{if(c&&c.total){COUNTS=c;try{
 
 Object.assign(T.yi,{f_priv:'פריוואטקייט',pick_s:'קלייבט אויס די גרופעס, דערנאך דזשוינט מיט Google אדער מיט אייער אימעיל.',j1:'דזשוינט מיט איין קליק',jor:'אדער',jgo:'דזשוינט',jnote:'נוצט דעם אימעיל פון דעם Google אקאונט מיט וועלכן איר וועט עפענען די גרופעס. מיר וועלן אייך אויך שיקן די לינקס.',alt:'אדער שיקט אונז אליינס דעם אימעיל:'});
 Object.assign(T.he,{f_priv:'פרטיות',pick_s:'בחרו קבוצות, ואז הצטרפו עם Google או עם המייל שלכם.',j1:'הצטרפות בלחיצה אחת',jor:'או',jgo:'הצטרפות',jnote:'השתמשו במייל של חשבון ה-Google שבו תפתחו את הקבוצות. נשלח לכם גם את הקישורים.',alt:'או שלחו לנו את המייל בעצמכם:'});
+Object.assign(T.yi,{s1h:'קלייבט אויס די גרופעס',s1p:'צייכנט אן די גרופעס וואס איר ווילט, אויבן אויפן בלאט.',s2h:'דריקט Continue with Google',s2p:'אדער שרייבט אייער Gmail אדרעס און דריקט <b>דזשוינט</b>. נוצט דעם זעלבן Google אקאונט מיט וועלכן איר וועט עפענען די גרופעס.',s3h:'איר זענט דערין!',s3p:'איר ווערט גלייך צוגעלייגט. די לינקס צו אייערע גרופעס ווייזן זיך אויפן סקרין, און מיר שיקן זיי אייך אויך אין אימעיל.'});
+Object.assign(T.he,{s1h:'בחרו קבוצות',s1p:'סמנו את הקבוצות שאתם רוצים בראש העמוד.',s2h:'לחצו Continue with Google',s2p:'או הקלידו את כתובת ה-Gmail שלכם ולחצו <b>הצטרפות</b>. השתמשו באותו חשבון Google שבו תפתחו את הקבוצות.',s3h:'הצטרפתם!',s3p:'אתם מצורפים מיד. הקישורים לקבוצות מופיעים על המסך, וגם נשלח לכם אותם במייל.'});
 /* ---------- language ---------- */
 const nodes=[...document.querySelectorAll('[data-t]')];
 for(const el of nodes)T.en[el.dataset.t]=el.innerHTML;
