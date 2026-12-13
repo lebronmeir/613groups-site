@@ -258,7 +258,7 @@ footer .logo{color:#f6efe1;margin:0}
         <p class="or" id="gor" hidden><span data-t="jor">or</span></p>
         <div class="jrow"><input id="jEmail" type="email" inputmode="email" autocomplete="email" dir="ltr" placeholder="you@gmail.com" aria-label="Your email"><button type="button" class="btn blue" id="jGo" data-t="jgo">Join</button></div>
         <p class="jmsg" id="jMsg" aria-live="polite"></p>
-        <p class="note jnote" data-t="jnote">Use the Google account you'll open the chats with. With email, we'll send you a link to confirm.</p>
+        <p class="note jnote" data-t="jnote">Use the email of the Google account you'll open the chats with. We'll also email you the chat links.</p>
       </div>
       <p class="alth" data-t="alt">Or send us the email yourself:</p>
       <div class="out" aria-live="polite">
@@ -610,8 +610,8 @@ try{const c=JSON.parse(localStorage.getItem('counts')||'null');if(c&&c.total)COU
 fetch(SIGNUP+'?stats=1').then(r=>r.json()).then(c=>{if(c&&c.total){COUNTS=c;try{localStorage.setItem('counts',JSON.stringify(c));}catch(_){}showCount();}}).catch(()=>{});
 
 
-Object.assign(T.yi,{f_priv:'פריוואטקייט',pick_s:'קלייבט אויס די גרופעס, דערנאך דזשוינט מיט Google אדער מיט אייער אימעיל.',j1:'דזשוינט מיט איין קליק',jor:'אדער',jgo:'דזשוינט',jnote:'נוצט דעם Google אקאונט מיט וועלכן איר וועט עפענען די גרופעס. מיט אימעיל, וועלן מיר אייך שיקן א לינק צו באשטעטיגן.',alt:'אדער שיקט אונז אליינס דעם אימעיל:'});
-Object.assign(T.he,{f_priv:'פרטיות',pick_s:'בחרו קבוצות, ואז הצטרפו עם Google או עם המייל שלכם.',j1:'הצטרפות בלחיצה אחת',jor:'או',jgo:'הצטרפות',jnote:'השתמשו בחשבון ה-Google שבו תפתחו את הקבוצות. במייל, נשלח לכם קישור לאישור.',alt:'או שלחו לנו את המייל בעצמכם:'});
+Object.assign(T.yi,{f_priv:'פריוואטקייט',pick_s:'קלייבט אויס די גרופעס, דערנאך דזשוינט מיט Google אדער מיט אייער אימעיל.',j1:'דזשוינט מיט איין קליק',jor:'אדער',jgo:'דזשוינט',jnote:'נוצט דעם אימעיל פון דעם Google אקאונט מיט וועלכן איר וועט עפענען די גרופעס. מיר וועלן אייך אויך שיקן די לינקס.',alt:'אדער שיקט אונז אליינס דעם אימעיל:'});
+Object.assign(T.he,{f_priv:'פרטיות',pick_s:'בחרו קבוצות, ואז הצטרפו עם Google או עם המייל שלכם.',j1:'הצטרפות בלחיצה אחת',jor:'או',jgo:'הצטרפות',jnote:'השתמשו במייל של חשבון ה-Google שבו תפתחו את הקבוצות. נשלח לכם גם את הקישורים.',alt:'או שלחו לנו את המייל בעצמכם:'});
 /* ---------- language ---------- */
 const nodes=[...document.querySelectorAll('[data-t]')];
 for(const el of nodes)T.en[el.dataset.t]=el.innerHTML;
@@ -658,20 +658,23 @@ $('jGo').addEventListener('click',async()=>{
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){jMsg(w('bad'),'bad');$('jEmail').focus();return;}
   $('jGo').disabled=true;jMsg(w('sending'));
   try{const r=await jPost({mode:'email',email:e,chats:jChats()});
-    if(r.ok){jMsg(w(r.again?'j_again':'j_sent').replace('{e}',jMail(e)),'ok');track('join_site',{chats:jChats()});}
+    if(r.ok)jDone(r);
     else jMsg(w(r.msg==='pick'?'j_pick':r.msg==='email'?'bad':r.msg==='busy'?'j_busy':'err'),'bad');
   }catch(_){jMsg(w('err'),'bad');}
   $('jGo').disabled=false;
 });
 $('jEmail').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('jGo').click();}});
+function jDone(r){
+  const links=(r.res||[]).filter(x=>x.link).map(x=>`<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.name)}</a>`);
+  if(!links.length){jMsg(w('j_cant'),'bad');return;}
+  jMsg(w('j_in').replace('{e}',jMail(r.email))+'<br>'+links.join(' · '),'ok');track('join_site',{chats:jChats()});
+}
 async function gCred(resp){
   if(!sel.size){jMsg(w('j_pick'),'bad');return;}
   jMsg(w('sending'));
   try{const r=await jPost({mode:'google',cred:resp.credential,chats:jChats()});
     if(!r.ok){jMsg(w(r.msg==='pick'?'j_pick':r.msg==='signin'?'j_sign':'err'),'bad');return;}
-    const links=(r.res||[]).filter(x=>x.link).map(x=>`<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.name)}</a>`);
-    if(!links.length){jMsg(w('j_cant'),'bad');return;}
-    jMsg(w('j_in').replace('{e}',jMail(r.email))+'<br>'+links.join(' · '),'ok');track('join_site',{chats:jChats()});
+    jDone(r);
   }catch(_){jMsg(w('err'),'bad');}
 }
 function gInit(){
