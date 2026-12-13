@@ -276,7 +276,7 @@ footer .logo{color:#f6efe1;margin:0}
       <p class="warn" id="warn" data-t="warn">Pick at least one chat first.</p>
       <p class="note" data-t="note">Can't open the buttons? Just send an email to the address above with that subject.</p>
       </div>
-      <p class="orform partnerline"><span data-t="pl_q">Also: the Curate Spot chat</span> · <a id="pl-join" data-partner="gm" href="#" data-t="pl_join">Join by email</a> · <a href="https://chat.google.com/room/AAQA_iwlxpM" data-t="pl_open">Open chat</a></p>
+      
     </form>
   </div>
   <div class="fig" aria-hidden="true" dir="ltr"><svg id="art" viewBox="0 0 420 520" preserveAspectRatio="xMidYMid meet"></svg></div>
@@ -521,7 +521,6 @@ const memTxt=id=>COUNTS&&COUNTS[id]?`${COUNTS[id].toLocaleString('en-US')} ${w('
 const drawLists=()=>{
   $('picks').innerHTML=G.map(g=>`<label class="pick" for="p-${g.id}"><input type="checkbox" id="p-${g.id}" data-id="${g.id}"${sel.has(g.id)?' checked':''}><span><b>${esc(pick(g.nm))}</b><small>${esc(pick(g.tag))}</small></span></label>`).join('');
   $('gl').innerHTML=G.map(g=>`<article class="g">${icon(g)}<h3>${esc(pick(g.nm))}</h3><p class="mem">${esc(memTxt(g.id))}</p><p>${esc(pick(g.desc))}</p><ul>${pick(g.pts).map(p=>`<li>${esc(p)}</li>`).join('')}</ul><div class="row"><a class="btn" href="#join" data-only="${g.id}">${esc(w('only'))}</a><a class="btn alt" href="https://chat.google.com/room/${esc(g.room)}">${esc(w('open'))}</a></div><p class="kw">${esc(w('openNote'))}</p></article>`).join('');
-  $('gl').insertAdjacentHTML('beforeend',partnerCard());
 };
 
 const subject=()=>'Join '+G.filter(g=>sel.has(g.id)).map(g=>g.key).join(' + ');
@@ -533,7 +532,6 @@ const render=()=>{
   $('gm').href=none?'#join':`https://mail.google.com/mail/?view=cm&fs=1&to=${ADDR}&su=${s}&body=${b}`;
   $('mt').href=none?'#join':`mailto:${ADDR}?subject=${s}&body=${b}`;
   $('warn').style.display=none?'block':'none';
-  $('pl-join').href=`https://mail.google.com/mail/?view=cm&fs=1&to=${PARTNER.addr}&su=${encodeURIComponent(PARTNER.subj)}`;
   for(const i of document.querySelectorAll('#picks input'))i.checked=sel.has(i.dataset.id);
 };
 $('picks').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;e.target.checked?sel.add(id):sel.delete(id);render();});
