@@ -231,6 +231,7 @@ footer .logo{color:#f6efe1;margin:0}
 .jnote{margin:8px 0 0 !important}
 .alth{font-weight:700;margin:0 0 8px;font-size:15px}
 [hidden]{display:none !important}
+.vids{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:600}.vbtn{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--gold);color:inherit;text-decoration:none;font-weight:700}.vbtn:hover{background:var(--gold);color:#17130d}
 </style>
 </head>
 <body>
@@ -375,6 +376,7 @@ footer .logo{color:#f6efe1;margin:0}
 
 <footer class="band"><div class="wrap">
   <a class="logo" href="#top" aria-label="613 Groups"><svg class="mark" viewBox="0 0 60 55" aria-hidden="true"><path d="M8 4h22a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H16l-7 5v-5H8a6 6 0 0 1-6-6V10a6 6 0 0 1 6-6z" fill="#2546d8"/><path d="M28 14h22a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6h-1v5l-7-5H28a6 6 0 0 1-6-6V20a6 6 0 0 1 6-6z" fill="#d9480f" stroke="#ffc93c" stroke-width="2"/><path d="M14 26h22a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H22l-7 5v-5h-1a6 6 0 0 1-6-6V32a6 6 0 0 1 6-6z" fill="#17130d" stroke="#ffc93c" stroke-width="2"/><circle cx="19" cy="37" r="2" fill="#ffc93c"/><circle cx="25" cy="37" r="2" fill="#ffc93c"/><circle cx="31" cy="37" r="2" fill="#ffc93c"/></svg><span>Groups</span></a>
+  <div class="vids"><span data-t="v_all">All the videos:</span> <a class="vbtn" href="https://drive.google.com/drive/folders/135HpL9pMOscc3zg3PVkoEWGL8H_-U6FL" target="_blank" rel="noopener" data-t="v_ys">▶ Yid status videos</a> <a class="vbtn" href="https://drive.google.com/drive/folders/1wIA-2zeq9gs2QT1tycIhuMbjC9iDgoHh" target="_blank" rel="noopener" data-t="v_tp">▶ Tzim Pintel videos</a></div>
   <p style="margin:0"><span data-t="ab_q2">Questions? Email</span> <a href="mailto:admin@613groups.com" dir="ltr">admin@613groups.com</a> · <a href="/privacy/" data-t="f_priv">Privacy</a></p>
   <a class="btn" style="background:var(--gold);color:#17130d;border-color:var(--gold)" href="#join" data-t="f_join">Join a chat</a>
 </div></footer>
@@ -612,8 +614,8 @@ try{const c=JSON.parse(localStorage.getItem('counts')||'null');if(c&&c.total)COU
 fetch(SIGNUP+'?stats=1').then(r=>r.json()).then(c=>{if(c&&c.total){COUNTS=c;try{localStorage.setItem('counts',JSON.stringify(c));}catch(_){}showCount();}}).catch(()=>{});
 
 
-Object.assign(T.yi,{f_priv:'פריוואטקייט',pick_s:'קלייבט אויס די גרופעס, דערנאך דזשוינט מיט Google אדער מיט אייער אימעיל.',j1:'דזשוינט מיט איין קליק',jor:'אדער',jgo:'דזשוינט',jnote:'נוצט דעם אימעיל פון דעם Google אקאונט מיט וועלכן איר וועט עפענען די גרופעס. מיר וועלן אייך אויך שיקן די לינקס.',alt:'אדער שיקט אונז אליינס דעם אימעיל:'});
-Object.assign(T.he,{f_priv:'פרטיות',pick_s:'בחרו קבוצות, ואז הצטרפו עם Google או עם המייל שלכם.',j1:'הצטרפות בלחיצה אחת',jor:'או',jgo:'הצטרפות',jnote:'השתמשו במייל של חשבון ה-Google שבו תפתחו את הקבוצות. נשלח לכם גם את הקישורים.',alt:'או שלחו לנו את המייל בעצמכם:'});
+Object.assign(T.yi,{v_all:'אלע ווידעאס:',v_ys:'▶ Yid status ווידעאס',v_tp:'▶ צום פינטל ווידעאס',f_priv:'פריוואטקייט',pick_s:'קלייבט אויס די גרופעס, דערנאך דזשוינט מיט Google אדער מיט אייער אימעיל.',j1:'דזשוינט מיט איין קליק',jor:'אדער',jgo:'דזשוינט',jnote:'נוצט דעם אימעיל פון דעם Google אקאונט מיט וועלכן איר וועט עפענען די גרופעס. מיר וועלן אייך אויך שיקן די לינקס.',alt:'אדער שיקט אונז אליינס דעם אימעיל:'});
+Object.assign(T.he,{v_all:'כל הסרטונים:',v_ys:'▶ סרטוני Yid status',v_tp:'▶ סרטוני צום פינטל',f_priv:'פרטיות',pick_s:'בחרו קבוצות, ואז הצטרפו עם Google או עם המייל שלכם.',j1:'הצטרפות בלחיצה אחת',jor:'או',jgo:'הצטרפות',jnote:'השתמשו במייל של חשבון ה-Google שבו תפתחו את הקבוצות. נשלח לכם גם את הקישורים.',alt:'או שלחו לנו את המייל בעצמכם:'});
 Object.assign(T.yi,{s1h:'קלייבט אויס די גרופעס',s1p:'צייכנט אן די גרופעס וואס איר ווילט, אויבן אויפן בלאט.',s2h:'דריקט Continue with Google',s2p:'אדער שרייבט אייער Gmail אדרעס און דריקט <b>דזשוינט</b>. נוצט דעם זעלבן Google אקאונט מיט וועלכן איר וועט עפענען די גרופעס.',s3h:'איר זענט דערין!',s3p:'איר ווערט גלייך צוגעלייגט. די לינקס צו אייערע גרופעס ווייזן זיך אויפן סקרין, און מיר שיקן זיי אייך אויך אין אימעיל.'});
 Object.assign(T.he,{s1h:'בחרו קבוצות',s1p:'סמנו את הקבוצות שאתם רוצים בראש העמוד.',s2h:'לחצו Continue with Google',s2p:'או הקלידו את כתובת ה-Gmail שלכם ולחצו <b>הצטרפות</b>. השתמשו באותו חשבון Google שבו תפתחו את הקבוצות.',s3h:'הצטרפתם!',s3p:'אתם מצורפים מיד. הקישורים לקבוצות מופיעים על המסך, וגם נשלח לכם אותם במייל.'});
 /* ---------- language ---------- */
