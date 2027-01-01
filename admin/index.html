@@ -8,97 +8,113 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#17130d;--soft:#6b6253;--gold:#ffc93c;--blue:#2546d8;--orange:#d9480f;--green:#1f9d5c;--card:#fff;--line:#e7dfcf;--wash:#fbf7ee}
-*{box-sizing:border-box}
-body{margin:0;font:16px/1.45 Rubik,system-ui,sans-serif;color:var(--ink);background:var(--wash)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-nav{background:var(--gold);border-bottom:3px solid var(--ink);position:sticky;top:0;z-index:5}
-nav .wrap{display:flex;align-items:center;gap:14px;min-height:64px}
-.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:21px;color:var(--ink);text-decoration:none}
-.logo svg{width:40px;height:37px}
-.logo small{font-weight:500;font-size:15px;opacity:.75}
+:root{--bg:#05060f;--ink:#f5f6ff;--soft:#9aa0c4;--gold:#ffc93c;--blue:#6a80ff;--orange:#ff6a2b;--green:#34d399;--card:rgba(255,255,255,.045);--line:rgba(255,255,255,.08);--wash:#05060f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:15.5px/1.5 "Plus Jakarta Sans",Rubik,system-ui,sans-serif;color:var(--ink);background:radial-gradient(900px 500px at 0% -10%,rgba(79,107,255,.28),transparent),radial-gradient(700px 500px at 100% 0%,rgba(255,106,43,.14),transparent),var(--bg);background-attachment:fixed;-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:#a9b8ff}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:rgba(5,6,15,.7);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:12px;min-height:62px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:18px;color:var(--ink);text-decoration:none}
+.logo svg{width:34px;height:31px}.logo svg path[fill="#17130d"]{fill:#fff}.logo svg path[stroke]{stroke:#05060f}.logo svg circle{fill:#05060f}
+.logo small{font-weight:600;font-size:12px;color:#05060f;background:var(--gold);padding:2px 8px;border-radius:999px}
 .sp{flex:1}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;border-radius:10px;font:600 14px Rubik,sans-serif;text-decoration:none;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
-.btn.dark{background:var(--ink);color:#fff}
-h1{font-size:30px;margin:26px 0 4px;letter-spacing:-.01em}
-.sub{color:var(--soft);margin:0 0 18px}
-.live{display:flex;align-items:center;gap:16px;background:var(--ink);color:#fff;border-radius:18px;padding:18px 22px;margin-bottom:16px}
-.live .t{flex:1}.live .t b{display:block;font-size:18px}.live .t span{opacity:.7;font-size:13px}
-.live .n{font-size:52px;font-weight:800;line-height:1;color:var(--gold);min-width:1ch;text-align:right;transition:transform .2s}
-.live .n.bump{transform:scale(1.15)}
-.dot{width:16px;height:16px;border-radius:50%;background:#2fbf71;flex:none;animation:p 1.6s infinite}
-.dot.off{background:#c0392b;animation:none}
-@keyframes p{0%{box-shadow:0 0 0 0 rgba(47,191,113,.6)}70%{box-shadow:0 0 0 12px rgba(47,191,113,0)}100%{box-shadow:0 0 0 0 rgba(47,191,113,0)}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 14px;border-radius:12px;font:700 14px "Plus Jakarta Sans",Rubik,sans-serif;text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:.15s}
+.btn:hover{background:rgba(255,255,255,.09)}
+.btn.dark{background:linear-gradient(135deg,#6a80ff,#3d57f0);border-color:transparent;box-shadow:0 6px 18px rgba(79,107,255,.35)}
+h1{font-size:clamp(28px,3.6vw,40px);margin:30px 0 4px;letter-spacing:-.03em;font-weight:800}
+.sub{color:var(--soft);margin:0 0 20px;display:flex;align-items:center;gap:8px}
+.sub:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+.live{display:flex;align-items:center;gap:20px;border-radius:24px;padding:24px 26px;margin-bottom:16px;position:relative;overflow:hidden;background:linear-gradient(120deg,rgba(79,107,255,.35),rgba(139,92,255,.25) 50%,rgba(255,106,43,.22));border:1px solid rgba(255,255,255,.14)}
+.live:before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,201,60,.25),transparent 60%);inset-inline-end:-120px;top:-180px;pointer-events:none}
+.live .t{flex:1;position:relative}.live .t b{display:block;font-size:20px;font-weight:800}.live .t span{color:#c9cdea;font-size:13.5px}
+.live .n{font-size:clamp(56px,8vw,88px);font-weight:800;line-height:1;letter-spacing:-.04em;min-width:1ch;text-align:right;transition:transform .25s cubic-bezier(.2,1.6,.4,1);position:relative;background:linear-gradient(180deg,#fff,#ffd978);-webkit-background-clip:text;background-clip:text;color:transparent}
+.live .n.bump{transform:scale(1.18)}
+.dot{width:18px;height:18px;border-radius:50%;background:var(--green);flex:none;animation:p 1.6s infinite;position:relative}
+.dot.off{background:#ff5a5a;animation:none}
+@keyframes p{0%{box-shadow:0 0 0 0 rgba(52,211,153,.7)}70%{box-shadow:0 0 0 14px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
 .kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px}
-.k{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px}
-.k.hl{background:var(--gold);border-color:var(--ink)}
-.k .l{font-size:13px;color:var(--soft);font-weight:500}.k.hl .l{color:var(--ink)}
-.k .n{font-size:32px;font-weight:800;line-height:1.15;margin:4px 0 2px}
-.k .s{font-size:12.5px;color:var(--soft);overflow-wrap:anywhere}.k.hl .s{color:#3d3527}
+.k{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.k.hl{background:linear-gradient(135deg,rgba(255,201,60,.22),rgba(255,106,43,.12));border-color:rgba(255,201,60,.35)}
+.k .l{font-size:13px;color:var(--soft);font-weight:600}.k.hl .l{color:#ffe3a0}
+.k .n{font-size:34px;font-weight:800;line-height:1.15;margin:6px 0 2px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.k .s{font-size:12.5px;color:var(--soft);overflow-wrap:anywhere}.k.hl .s{color:#e8d3a6}
 .grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
-.box{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;margin-bottom:16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .grid .box{margin-bottom:0}
-.box h2{font-size:17px;margin:0 0 10px}
+.box h2{font-size:16.5px;margin:0 0 12px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 table{width:100%;border-collapse:collapse;font-size:14.5px}
-th{text-align:left;font-weight:500;color:var(--soft);font-size:12.5px;padding:4px 6px;border-bottom:1px solid var(--line)}
-td{padding:7px 6px;border-bottom:1px solid var(--line)}
+th{text-align:left;font-weight:600;color:var(--soft);font-size:12px;padding:6px 8px;border-bottom:1px solid var(--line)}
+[dir=rtl] th{text-align:right}
+td{padding:9px 8px;border-bottom:1px solid var(--line)}
 tr:last-child td{border-bottom:0}
 td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
-.bars .row{display:grid;grid-template-columns:52px minmax(0,1fr) 70px;align-items:center;gap:8px;font-size:13px;margin:3px 0}
-.bars .track{height:14px;background:#f1ebdd;border-radius:7px;position:relative;overflow:hidden}
-.bars .v{position:absolute;inset:0 auto 0 0;background:var(--blue);border-radius:7px}
-.bars .u{position:absolute;inset:0 auto 0 0;background:var(--gold);border-radius:7px}
+.bars .row{display:grid;grid-template-columns:56px minmax(0,1fr) 74px;align-items:center;gap:10px;font-size:13px;margin:5px 0}
+.bars .track{height:12px;background:rgba(255,255,255,.06);border-radius:6px;position:relative;overflow:hidden}
+.bars .v{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#3d57f0,#6a80ff);border-radius:6px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.bars .u{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#ff9a3d,#ffc93c);border-radius:6px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
 .bars .num{text-align:right;color:var(--soft);font-variant-numeric:tabular-nums}
-.legend{display:flex;gap:14px;font-size:12.5px;color:var(--soft);margin-top:8px}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--soft);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .mail{word-break:break-all}
 .foot{color:var(--soft);font-size:13px;padding:6px 0 40px}
-.err{background:#fde8e4;border:2px solid #c0392b;color:#7a1d12;border-radius:12px;padding:10px 14px;margin-bottom:14px;display:none}
-.lock{max-width:420px;margin:70px auto;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:24px;box-shadow:6px 6px 0 var(--ink)}
-.lock input{width:100%;font:16px Rubik,sans-serif;padding:11px 12px;border:2px solid var(--ink);border-radius:10px;margin:10px 0}
+.err{background:rgba(255,90,90,.12);border:1px solid rgba(255,90,90,.4);color:#ffb3b3;border-radius:14px;padding:10px 14px;margin-bottom:14px;display:none}
+.lock{max-width:420px;margin:90px auto;background:linear-gradient(180deg,rgba(20,24,56,.8),rgba(10,12,30,.8));border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.lock h2{font-size:24px}
+.lock form{display:flex;gap:8px;margin-top:14px}
+.lock input{flex:1;font:16px "Plus Jakarta Sans",Rubik,sans-serif;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.3);color:var(--ink);outline:none}
+.lock input:focus{border-color:#9aa9ff;box-shadow:0 0 0 4px rgba(79,107,255,.25)}
 .muted{color:var(--soft)}
-@media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:minmax(0,1fr)}.grid .box{margin-bottom:0}}
-@media(max-width:520px){h1{font-size:24px}.live .n{font-size:42px}.logo small{display:none}.k .n{font-size:26px}}
-
 .chat4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
-.c4{background:var(--card);border:3px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:4px 4px 0 var(--ink);text-align:left;font:inherit;color:inherit;cursor:pointer}
-.c4 .l{font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}.c4 .l i{width:12px;height:12px;border-radius:4px;display:inline-block}
-.c4 .n{font-size:36px;font-weight:800;line-height:1.1;margin:6px 0 2px}
-.c4 .s{font-size:12.5px;color:var(--soft)}.c4 .s b{color:var(--green)}
-.tap{cursor:pointer;position:relative;transition:transform .12s}
+.c4{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px 30px;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:transform .2s,border-color .2s}
+.c4:before{content:"";position:absolute;width:160px;height:160px;border-radius:50%;background:var(--cc,#6a80ff);filter:blur(60px);opacity:.35;top:-70px;inset-inline-end:-50px;pointer-events:none}
+.c4:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.2)}
+.c4 .l{font-weight:700;font-size:14.5px;display:flex;align-items:center;gap:8px;position:relative}.c4 .l i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.c4 .n{font-size:40px;font-weight:800;line-height:1.1;margin:8px 0 2px;letter-spacing:-.03em;position:relative;font-variant-numeric:tabular-nums}
+.c4 .s{font-size:12.5px;color:var(--soft);position:relative}.c4 .s b{color:var(--green)}
+.tap{cursor:pointer;position:relative;transition:transform .15s,border-color .15s}
 .tap:hover{transform:translateY(-2px)}
-.k.tap::after,.live.tap::after,.c4::after{content:'Details ›';position:absolute;right:12px;bottom:8px;font-size:11.5px;font-weight:600;color:var(--blue)}
-.c4{position:relative;padding-bottom:28px}.k.tap{padding-bottom:28px}.live.tap{padding-bottom:26px}.live.tap::after{color:var(--gold);bottom:6px}
-.k.hl.tap::after{color:var(--ink)}
-tr.tap td{cursor:pointer}tr.tap:hover td{background:#fbf6e8}
-.bars .row.tap{cursor:pointer}.bars .row.tap:hover span:first-child{color:var(--blue);text-decoration:underline}
-#det{position:fixed;inset:0;z-index:30;background:var(--wash);overflow:auto;display:none}
-#det.on{display:block}
-#det .top{position:sticky;top:0;background:var(--gold);border-bottom:3px solid var(--ink);z-index:2}
+.k.tap::after,.live.tap::after,.c4::after{content:'Details →';position:absolute;right:14px;bottom:9px;font-size:11.5px;font-weight:700;color:#a9b8ff}
+.k.tap{padding-bottom:30px}.live.tap{padding-bottom:30px}.live.tap::after{color:#ffe3a0}
+.k.hl.tap::after{color:#ffe3a0}
+tr.tap td{cursor:pointer}tr.tap:hover td{background:rgba(255,255,255,.04)}
+.bars .row.tap{cursor:pointer}.bars .row.tap:hover span:first-child{color:#a9b8ff;text-decoration:underline}
+#det{position:fixed;inset:0;z-index:30;background:radial-gradient(900px 500px at 0% -10%,rgba(79,107,255,.25),transparent),#05060f;overflow:auto;display:none}
+#det.on{display:block;animation:slide .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes slide{from{opacity:0;transform:translateY(20px)}}
+#det .top{position:sticky;top:0;background:rgba(5,6,15,.8);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line);z-index:2}
 #det .top .wrap{display:flex;align-items:center;gap:12px;min-height:60px}
-#det h2.t{margin:0;font-size:20px;flex:1}
-#det .body{padding:18px 20px 60px}
+#det h2.t{margin:0;font-size:20px;flex:1;font-weight:800}
+#det .body{padding:20px 20px 60px}
 .mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
-.mini div{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 12px}.mini b{display:block;font-size:24px}.mini span{font-size:12.5px;color:var(--soft)}
-.cols{display:flex;align-items:flex-end;gap:2px;height:120px;border-bottom:1px solid var(--line);padding-top:6px}
-.cols div{flex:1;background:var(--blue);border-radius:3px 3px 0 0;min-height:1px;position:relative}
-.cols div.z{background:#efe7d6}
-.cols div:hover{background:var(--orange)}
-.axis{display:flex;justify-content:space-between;font-size:11.5px;color:var(--soft);margin-top:4px}
+.mini div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.mini b{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em}.mini span{font-size:12.5px;color:var(--soft)}
+.cols{display:flex;align-items:flex-end;gap:2px;height:130px;border-bottom:1px solid var(--line);padding-top:6px}
+.cols div{flex:1;background:linear-gradient(180deg,#8ea0ff,#3d57f0);border-radius:4px 4px 0 0;min-height:1px;position:relative}
+.cols div.z{background:rgba(255,255,255,.06)}
+.cols div:hover{background:linear-gradient(180deg,#ffc93c,#ff6a2b)}
+.axis{display:flex;justify-content:space-between;font-size:11.5px;color:var(--soft);margin-top:6px}
 .tip{font-size:13px;color:var(--soft);min-height:18px;margin-top:4px}
-.find{width:100%;font:15px Rubik,sans-serif;padding:10px 12px;border:2px solid var(--line);border-radius:10px;margin:0 0 10px}
+.find{width:100%;font:15px "Plus Jakarta Sans",Rubik,sans-serif;padding:10px 14px;border:1px solid var(--line);border-radius:12px;margin:0 0 10px;background:rgba(0,0,0,.3);color:var(--ink);outline:none}
+.find:focus{border-color:#9aa9ff}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
-.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px;font:500 13px Rubik,sans-serif;cursor:pointer;color:var(--ink)}
-.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.tag{display:inline-block;font-size:11px;font-weight:600;border-radius:6px;padding:1px 6px;margin:1px 3px 1px 0;color:#fff}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;font:600 13px "Plus Jakarta Sans",Rubik,sans-serif;cursor:pointer;color:var(--ink)}
+.chip.on{background:#fff;color:#05060f;border-color:#fff}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 7px;margin:1px 3px 1px 0;color:#fff}
 .more{margin-top:10px}
 .scroll{overflow-x:auto}
 .ago{color:var(--soft);font-size:12.5px;white-space:nowrap}
 .loading{padding:40px 0;text-align:center;color:var(--soft)}
-@media(max-width:900px){.chat4{grid-template-columns:repeat(2,minmax(0,1fr))}.mini{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.tapbox{cursor:pointer}.tapbox:hover{border-color:var(--blue)}
+.tapbox{cursor:pointer}.tapbox:hover{border-color:rgba(154,169,255,.5)}
+.demo{background:var(--gold);color:#17130d;text-align:center;font-weight:700;font-size:13.5px;padding:7px 12px}
+@media(max-width:1000px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:minmax(0,1fr)}.grid .box{margin-bottom:0}.chat4{grid-template-columns:repeat(2,minmax(0,1fr))}.mini{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.live{padding:20px}.live .t b{font-size:17px}.logo small{display:none}.k .n{font-size:28px}.c4 .n{font-size:32px}}
+.moreb{margin:0 0 16px}
+.moreb>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;font-weight:700;padding:12px 18px;border-radius:999px;background:var(--card);border:1px solid var(--line);margin-bottom:16px}
+.moreb>summary::-webkit-details-marker{display:none}
+.moreb>summary:after{content:"+";font-size:18px;line-height:1}.moreb[open]>summary:after{content:"–"}
+.grid.one{grid-template-columns:minmax(0,1fr)}
 </style>
 </head>
 <body>
@@ -119,13 +135,13 @@ tr.tap td{cursor:pointer}tr.tap:hover td{background:#fbf6e8}
 </div>
 
 <main class="wrap" id="app" hidden>
-  <h1>How 613 Groups is doing</h1>
+  <h1>613 Groups</h1>
   <p class="sub">Updates every 5 seconds · <span id="ago">loading…</span></p>
   <div class="err" id="err">Can't reach the numbers right now. Trying again…</div>
 
   <section class="live tap" data-d="live" tabindex="0">
     <span class="dot" id="dot"></span>
-    <div class="t"><b>On the website right now</b><span>People with 613groups.com open on their screen · your own visits are not counted</span></div>
+    <div class="t"><b>On the site now</b><span>Your own visits don't count</span></div>
     <div class="n" id="liveN">–</div>
   </section>
 
@@ -133,32 +149,28 @@ tr.tap td{cursor:pointer}tr.tap:hover td{background:#fbf6e8}
 
   <section class="box tapbox" data-d="sitejoins" tabindex="0"><h2>Joined on the website <span style="font-size:13px;font-weight:500;color:var(--blue)">see everyone ›</span></h2><div class="mini" id="sjMini" style="margin:0"></div><p class="muted" style="margin:8px 0 0;font-size:13.5px" id="sjLast"></p></section>
 
-  <section class="box"><h2>Google Forms <a href="#" data-d="form:all" style="font-size:13px;font-weight:500">all responses ›</a></h2><div class="scroll"><table><thead><tr><th>Form</th><th class="r">Today</th><th class="r">7 days</th><th class="r">All time</th><th>Last response</th></tr></thead><tbody id="forms"></tbody></table></div></section>
-
   <section class="kpis">
-    <div class="k hl tap" data-d="people" tabindex="0"><div class="l">People in your chats (exact)</div><div class="n" id="kChat">–</div><div class="s" id="kChatS"></div></div>
-    <div class="k tap" data-d="visits" tabindex="0"><div class="l">Website visitors (7 days)</div><div class="n" id="kVis">–</div><div class="s" id="kVisS"></div></div>
-    <div class="k tap" data-d="list" tabindex="0"><div class="l">Updates list members</div><div class="n" id="kList">–</div><div class="s">updates@613groups.com</div></div>
+    <div class="k hl tap" data-d="people" tabindex="0"><div class="l">People in the chats</div><div class="n" id="kChat">–</div><div class="s" id="kChatS"></div></div>
+    <div class="k tap" data-d="visits" tabindex="0"><div class="l">Visitors, 7 days</div><div class="n" id="kVis">–</div><div class="s" id="kVisS"></div></div>
+    <div class="k tap" data-d="list" tabindex="0"><div class="l">Updates list</div><div class="n" id="kList">–</div><div class="s">updates@613groups.com</div></div>
     <div class="k tap" data-d="signups" tabindex="0"><div class="l">Sign-ups</div><div class="n" id="kSign">–</div><div class="s" id="kSignS"></div></div>
-    <div class="k tap" data-d="joins" tabindex="0"><div class="l">Join emails (7 days)</div><div class="n" id="kMail">–</div><div class="s" id="kMailS"></div></div>
+    <div class="k tap" data-d="joins" tabindex="0"><div class="l">Join emails, 7 days</div><div class="n" id="kMail">–</div><div class="s" id="kMailS"></div></div>
   </section>
-
-  <div class="grid">
-    <section class="box"><h2>Website visits, last 14 days</h2><div class="bars" id="bars"></div>
+  <section class="box"><h2>Visits, 14 days</h2><div class="bars" id="bars"></div>
       <div class="legend"><span><i style="background:var(--gold)"></i>Visitors</span><span><i style="background:var(--blue)"></i>Page views</span></div>
       <p class="muted" style="font-size:13px;margin:8px 0 0" id="allTime"></p></section>
-    <div>
-      <section class="box" style="margin-bottom:16px"><h2>Members in each chat</h2><table><thead><tr><th>Chat</th><th class="r">People</th></tr></thead><tbody id="chats"></tbody></table></section>
-      <section class="box"><h2>Curate Spot clicks (partner chat)</h2><table><thead><tr><th></th><th class="r">Today</th><th class="r">7 days</th><th class="r">All time</th></tr></thead><tbody id="curate"></tbody></table></section>
-    </div>
-  </div>
 
+  <details class="moreb"><summary>More numbers</summary>
   <div class="grid">
     <section class="box"><h2>What visitors clicked</h2><table><thead><tr><th>Button</th><th class="r">7 days</th><th class="r">All time</th></tr></thead><tbody id="clicks"></tbody></table></section>
     <section class="box"><h2>Where visitors came from (30 days)</h2><table><thead><tr><th>Site</th><th class="r">Visits</th></tr></thead><tbody id="refs"></tbody></table></section>
   </div>
 
   <section class="box"><h2>Latest sign-ups for updates <a href="#" data-d="signups" style="font-size:13px;font-weight:500">see all ›</a></h2><table><thead><tr><th>When</th><th>Name</th><th>Email</th><th>Interested in</th><th>Result</th></tr></thead><tbody id="recent"></tbody></table></section>
+
+  <section class="box"><h2>Google Forms <a href="#" data-d="form:all" style="font-size:13px;font-weight:500">all responses ›</a></h2><div class="scroll"><table><thead><tr><th>Form</th><th class="r">Today</th><th class="r">7 days</th><th class="r">All time</th><th>Last response</th></tr></thead><tbody id="forms"></tbody></table></div></section>
+  <section class="box"><h2>Members in each chat</h2><table><thead><tr><th>Chat</th><th class="r">People</th></tr></thead><tbody id="chats"></tbody></table></section>
+  </details>
 
   <p class="foot">Live count: every 5 seconds. Other numbers: recounted every 5 minutes (last recount <span id="upd">–</span>). · <a id="sheet" href="#" target="_blank" rel="noopener">Open the sign-up sheet</a></p>
 </main>
@@ -173,7 +185,7 @@ const API='https://script.google.com/macros/s/AKfycbw4Yw2qSCvow1DspmM0Vfst7Oo0LO
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>typeof n==='number'?n.toLocaleString('en-US'):esc(n==null?'–':n);
-const LABELS={view:'Page views',join_gmail:'Join with Gmail',join_email:'Join with other email app',open_chat:'Opened a chat link',signup:'Signed up for updates',share_copy:'Copied the link',share_email:'Shared by email',share_more:'Shared (phone share menu)',sticky_join:'Sticky Join button (phones)'};
+const LABELS={view:'Page views',join_gmail:'Join with Gmail',join_email:'Join with other email app',open_chat:'Opened a chat link',signup:'Signed up for updates',share_copy:'Copied the link',share_email:'Shared by email',share_more:'Shared (phone share menu)',sticky_join:'Sticky Join button (phones)',join_site:'Joined on the website',share_wa:'Shared on WhatsApp'};
 
 // this device never counts as a visitor
 try{localStorage.setItem('notrack','1');}catch(_){}
@@ -196,7 +208,7 @@ function render(j){
   if(d.updated===lastUpd)return; // big numbers unchanged
   lastUpd=d.updated;
   setText('upd',d.updated||'–');
-  setText('kChat',fmt(d.totalChat));$('kChatS').textContent='each person counted once · '+fmt(d.sumChat)+' spots across all the chats';
+  setText('kChat',fmt(d.totalChat));$('kChatS').textContent=fmt(d.sumChat)+' spots across all chats';
   const vi=d.visitors||{},vw=d.views||{};
   setText('kVis',fmt(vi.d7));$('kVisS').textContent=fmt(vi.today)+' today · '+fmt(vw.d7)+' page views';
   setText('kList',fmt(d.listCount));
@@ -208,7 +220,7 @@ function render(j){
   $('chats').innerHTML=(d.chats||[]).map((c,i)=>`<tr class="tap" data-d="chat:${i}"><td><i class="tag" style="background:${CC[i]}">&nbsp;</i>${esc(c.name)}</td><td class="r"><b>${fmt(c.count)}</b></td></tr>`).join('');
   CHATS=d.chats||[];drawChat4();
   const cu=d.curate||{join:{},open:{}};
-  $('curate').innerHTML=`<tr class="tap" data-d="curate"><td>Join</td><td class="r">${fmt(cu.join.today)}</td><td class="r">${fmt(cu.join.d7)}</td><td class="r">${fmt(cu.join.all)}</td></tr><tr class="tap" data-d="curate"><td>Open chat</td><td class="r">${fmt(cu.open.today)}</td><td class="r">${fmt(cu.open.d7)}</td><td class="r">${fmt(cu.open.all)}</td></tr><tr class="tap" data-d="curate"><td>Different people</td><td class="r" colspan="3">${fmt(cu.people)}</td></tr>`;
+  if($('curate'))$('curate').innerHTML=`<tr class="tap" data-d="curate"><td>Join</td><td class="r">${fmt(cu.join.today)}</td><td class="r">${fmt(cu.join.d7)}</td><td class="r">${fmt(cu.join.all)}</td></tr><tr class="tap" data-d="curate"><td>Open chat</td><td class="r">${fmt(cu.open.today)}</td><td class="r">${fmt(cu.open.d7)}</td><td class="r">${fmt(cu.open.all)}</td></tr><tr class="tap" data-d="curate"><td>Different people</td><td class="r" colspan="3">${fmt(cu.people)}</td></tr>`;
   const cl=d.clicks||{};
   $('clicks').innerHTML=Object.keys(cl).filter(k=>k!=='view').map(k=>`<tr class="tap" data-d="ev:${esc(k)}"><td>${esc(LABELS[k]||k)}</td><td class="r">${fmt(cl[k].d7)}</td><td class="r">${fmt(cl[k].all)}</td></tr>`).join('');
   $('refs').innerHTML=(d.refs||[]).map(r=>`<tr class="tap" data-d="ref:${esc(r.k)}"><td>${esc(r.k)}</td><td class="r">${fmt(r.v)}</td></tr>`).join('')||'<tr><td class="muted">No data yet</td><td></td></tr>';
@@ -218,7 +230,7 @@ function render(j){
 
 
 /* ---------- the 4 chats on top + details for everything ---------- */
-const CC=['#2546d8','#d9480f','#17130d','#1f9d5c'];
+const CC=['#6a80ff','#ff6a2b','#ffc93c','#34d399'];
 let CHATS=[],WHO=[],DET=null,DETAT=0,OPEN='',DETWAIT=null;
 const now=()=>Date.now();
 const dt=t=>new Date(t).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
@@ -230,9 +242,9 @@ const dayKey=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMont
 function drawChat4(){
   const det=DET&&DET.chats;
   $('chat4').innerHTML=CHATS.map((c,i)=>{
-    let extra='Tap for members and join times';
+    let extra='Tap to see members';
     if(det&&det[i]){const ms=det[i].members;const t=ms.filter(m=>dayKey(m.t)===dayKey(now())).length;const w=ms.filter(m=>now()-m.t<=7*864e5).length;extra=`<b>+${t}</b> joined today · +${w} this week`;}
-    return `<button type="button" class="c4" data-d="chat:${i}"><div class="l"><i style="background:${CC[i]}"></i>${esc(c.name)}</div><div class="n">${fmt(c.count)}</div><div class="s">${extra}</div></button>`;}).join('');
+    return `<button type="button" class="c4" style="--cc:${CC[i]}" data-d="chat:${i}"><div class="l"><i style="background:${CC[i]}"></i>${esc(c.name)}</div><div class="n">${fmt(c.count)}</div><div class="s">${extra}</div></button>`;}).join('');
 }
 
 async function loadDet(force){
@@ -414,7 +426,23 @@ async function tick(){
 setInterval(()=>{if(last)setText('ago','last check '+Math.round((Date.now()-last)/1000)+'s ago');},1000);
 function start(){clearInterval(timer);tick();timer=setInterval(()=>{if(document.visibilityState==='visible')tick();},5000);}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')tick();});
-if(KEY)start();else showLock(false);
+/* sample numbers for a preview copy (anywhere but 613groups.com, with no password saved) */
+function demo(){
+  const H=36e5,D=864e5,T=Date.now();
+  const days=[];for(let i=13;i>=0;i--){const d=new Date(T-i*D);const u=Math.round(90+Math.random()*80+(13-i)*4);days.push({label:d.toLocaleDateString('en-US',{month:'short',day:'numeric'}),u,v:Math.round(u*2.3)});}
+  document.body.insertAdjacentHTML('afterbegin','<div class="demo">Preview with sample numbers. The real page shows your live numbers after the password.</div>');
+  $('lockView').hidden=true;$('app').hidden=false;setText('ago','sample');
+  openDet=function(){alertBox();};
+  render({live:7,forms:[{name:'Join form',open:true,today:2,d7:11,total:340,last:T-H},{name:'Suggest a creator',open:true,today:0,d7:3,total:58,last:T-30*H}],
+   sjSum:{today:9,d7:64,total:812,google:540,typed:272,last:T-2*60e3,lastEmail:'sample.person@gmail.com'},who:[],
+   d:{updated:'sample',totalChat:1480,sumChat:2110,visitors:{d7:960,today:140,all:15400},views:{d7:2300,all:41000},listCount:420,sign:{all:390,d7:21,today:3},mail:{req7:12,unread:3,req30:48},days,
+    chats:[{name:'Yid status',count:980},{name:'Tzim Pintel',count:610},{name:'Shtreimel',count:420},{name:'Chat 4',count:500}],
+    clicks:{join_site:{d7:64,all:812},open_chat:{d7:120,all:2400},share_copy:{d7:8,all:160},share_wa:{d7:14,all:14},sticky_join:{d7:30,all:410}},
+    refs:[{k:'Direct',v:900},{k:'whatsapp.com',v:420},{k:'google.com',v:310},{k:'chat.google.com',v:120}],
+    recent:[{when:'Today 9:41 AM',name:'Sample name',email:'sample1@gmail.com',chats:'Yid status, Shtreimel',result:'Added'},{when:'Today 8:02 AM',name:'',email:'sample2@gmail.com',chats:'Tzim Pintel',result:'Added'}]}});
+}
+function alertBox(){history.pushState({det:'demo'},'');$('det').classList.add('on');$('detT').textContent='Details';$('detB').innerHTML='<div class="loading">Details open here on the real admin page.</div>';}
+if(KEY)start();else if(!/(^|\.)613groups\.com$/.test(location.hostname))demo();else showLock(false);
 </script>
 </body>
 </html>

@@ -7,15 +7,15 @@
 <title>Join 613 Groups</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;font:17px/1.5 Rubik,system-ui,sans-serif;background:#ffc93c;color:#17130d;min-height:100vh}
-.top{display:flex;align-items:center;gap:8px;padding:14px 20px;border-bottom:2px solid #17130d;font-weight:800;font-size:20px}.top svg{width:40px;height:37px}.top a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:8px}
-.c{max-width:460px;margin:40px auto;width:calc(100% - 32px);background:#fff;border:3px solid #17130d;border-radius:18px;padding:26px;box-shadow:6px 6px 0 #17130d}
-h1{font-size:26px;margin:0 0 8px;line-height:1.2}p{margin:0 0 14px}
-button{font:700 18px Rubik,sans-serif;background:#2546d8;color:#fff;border:2px solid #17130d;border-radius:12px;padding:15px 22px;cursor:pointer;width:100%}button:disabled{opacity:.6}
-ul{padding:0;list-style:none;margin:0 0 14px}li{margin:8px 0}li a{display:block;background:#eef2ff;border:2px solid #2546d8;border-radius:12px;padding:12px 14px;color:#2546d8;font-weight:700;text-decoration:none}
-.muted{color:#6b6253;font-size:15px}a{color:#2546d8}
+*{box-sizing:border-box}body{margin:0;font:17px/1.55 "Plus Jakarta Sans",Rubik,system-ui,sans-serif;background:radial-gradient(700px 400px at 10% -10%,rgba(59,91,255,.45),transparent),radial-gradient(600px 400px at 100% 0,rgba(255,106,43,.25),transparent),#07091a;color:#f4f5ff;min-height:100vh}
+.top{display:flex;align-items:center;gap:8px;padding:18px 20px;font-weight:800;font-size:19px}.top svg{width:36px;height:33px}.top svg path[fill="#17130d"]{fill:#fff}.top svg circle{fill:#07091a}.top a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:8px}
+.c{max-width:460px;margin:30px auto;width:calc(100% - 32px);background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+h1{font-size:28px;margin:0 0 8px;line-height:1.15;letter-spacing:-.02em}p{margin:0 0 14px;color:#c4c8e4}p b{color:#fff}
+button{font:700 17px "Plus Jakarta Sans",Rubik,sans-serif;background:linear-gradient(135deg,#5b77ff,#3d57f0);color:#fff;border:0;border-radius:14px;padding:15px 22px;cursor:pointer;width:100%;box-shadow:0 8px 24px rgba(79,107,255,.4)}button:disabled{opacity:.6}
+ul{padding:0;list-style:none;margin:0 0 14px}li{margin:8px 0}li a{display:block;background:rgba(79,107,255,.16);border:1px solid rgba(143,160,255,.4);border-radius:14px;padding:13px 14px;color:#fff;font-weight:700;text-decoration:none}
+.muted{color:#8f94b5;font-size:14.5px}a{color:#9db0ff}.st{padding-inline-start:22px;margin:0 0 14px;color:#e6e8f7}.st li{margin:6px 0}
 </style>
 </head>
 <body>
@@ -40,7 +40,8 @@ b&&b.addEventListener('click',async()=>{
     if(!r||!r.ok){expired();return;}
     const links=(r.res||[]).filter(x=>x.link);
     if(!links.length){c.innerHTML='<h1>Sorry</h1><p>We couldn’t add you. Please email <a href="mailto:admin@613groups.com">admin@613groups.com</a>.</p>';return;}
-    c.innerHTML='<h1>You’re in! \u{1F389}</h1><p>Tap a chat to open it:</p><ul>'+links.map(x=>'<li><a target="_blank" rel="noopener" href="'+esc(x.link)+'">'+esc(x.name)+' ›</a></li>').join('')+'</ul><p class="muted">Open them with <b>'+esc(r.email)+'</b>. You can also find them anytime in Gmail or the Google Chat app, under “Chat”. We also emailed you the links.</p>';
+    const acct=l=>{try{const u=new URL(l);if(/(^|\.)google\.com$/.test(u.hostname)&&r.email)u.searchParams.set('authuser',r.email);return u.toString();}catch(_){return l;}};
+    c.innerHTML='<h1>Almost done! \u{1F389}</h1><p>We added <b>'+esc(r.email)+'</b>. Two quick steps:</p><ol class="st"><li>Tap a chat below. It opens in the right Google account.</li><li>Tap the blue <b>Join</b> button in Google Chat.</li></ol><ul>'+links.map(x=>'<li><a target="_blank" rel="noopener" href="'+esc(acct(x.link))+'">'+esc(x.name)+' ›</a></li>').join('')+'</ul><p class="muted">You can always find the chats in the Gmail app under “Chat”, or at chat.google.com. If it says “This space is private”, switch to '+esc(r.email)+' with your profile picture at the top.</p>';
   }catch(_){b.disabled=false;b.textContent='Try again';}
 });
 </script>
